@@ -102,6 +102,27 @@ function applySiteCorrections(card: ApiCard): ApiCard {
   return fixed;
 }
 
+// Expansion release dates the site leaves blank, filled in by hand. Used only while the
+// site has no date; if the site adds one, its date wins and the scraper warns that the
+// entry can be removed.
+const RELEASE_DATE_FALLBACKS: Record<string, { date: string; why: string }> = {
+  PLSD01: {
+    date: "2025-08-09",
+    why: "blank on the site; its product page (/products/sd03/) gives 8月9日(土), a Saturday in 2025",
+  },
+};
+
+export function resolveReleaseDate(expansionCode: string, siteDate: string | null): string | null {
+  const fallback = RELEASE_DATE_FALLBACKS[expansionCode];
+  if (fallback && siteDate) {
+    console.warn(
+      `  ⚠ The site now has a release date for ${expansionCode} (${siteDate}); ` +
+        `remove its RELEASE_DATE_FALLBACKS entry (${fallback.date}) from parse.ts.`,
+    );
+  }
+  return siteDate ?? fallback?.date ?? null;
+}
+
 // The site mixes full-width and half-width characters in some fields as a data-entry
 // inconsistency (e.g. rarity "P＋" on 11 cards next to "P+" on 174). NFKC folds them
 // together. Card numbers are NOT normalized: they're identifiers, and the stored ones

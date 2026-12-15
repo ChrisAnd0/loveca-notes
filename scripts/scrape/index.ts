@@ -3,7 +3,7 @@ import { config as loadEnvLocal } from "dotenv";
 loadEnvLocal({ path: ".env.local", override: true, quiet: true });
 
 import { getJson } from "./http";
-import { mapCard, parseExpansions, unmappedWarningCount } from "./parse";
+import { mapCard, parseExpansions, resolveReleaseDate, unmappedWarningCount } from "./parse";
 import { upsertCards, upsertExpansion } from "./supabase";
 import type { ApiCard, ExpansionRef, ScrapedCard } from "./types";
 
@@ -52,7 +52,7 @@ async function scrapeExpansion(
     cards.push(mapCard(detail.card, expansion));
     releaseDate ??= toIsoDate(detail.expansions?.find((e) => e.id === expansion.code)?.release_date);
   }
-  return { cards, releaseDate };
+  return { cards, releaseDate: resolveReleaseDate(expansion.code, releaseDate) };
 }
 
 async function main() {
