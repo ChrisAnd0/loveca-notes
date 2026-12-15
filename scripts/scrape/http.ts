@@ -1,6 +1,14 @@
-const BASE_URL = "https://llofficial-cardgame.com";
-const USER_AGENT =
-  "LovecaNotesBot/0.1 (+https://lovecanotes.com; fan project card data mirror; contact christopher.omahen@gmail.com)";
+// The official card list is rendered client-side from this JSON API (the site's
+// "bushiroad-card-manager" plugin, since its late-2026 rebuild). These are the same
+// plain GETs the site's own page makes: no auth, no tokens.
+const API_BASE = "https://llofficial-cardgame.com/manage/card-list-user";
+
+// Identify honestly as a bot. SCRAPER_CONTACT (optional, set in .env.local) appends a
+// contact address so the site's operators can reach us; leave it unset to omit it.
+function userAgent(): string {
+  const contact = process.env.SCRAPER_CONTACT?.trim();
+  return `LovecaNotesBot/0.2 (+https://lovecanotes.com; fan project card data mirror${contact ? `; contact ${contact}` : ""})`;
+}
 
 // Single official site, low traffic tool — space requests out rather than hammering it.
 const REQUEST_DELAY_MS = 400;
@@ -19,41 +27,19 @@ async function throttle() {
   lastRequestAt = Date.now();
 }
 
-export async function getHtml(path: string): Promise<string> {
+// endpoint is one of the API's actions: "createSearchForm", "list", "detail".
+export async function getJson<T>(
+  endpoint: string,
+  params: Record<string, string | number> = {},
+): Promise<T> {
   await throttle();
-  const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { "User-Agent": USER_AGENT },
-  });
+  const query = new URLSearchParams(
+    Object.entries(params).map(([key, value]) => [key, String(value)]),
+  );
+  const url = `${API_BASE}/${endpoint}${query.size ? `?${query}` : ""}`;
+  const res = await fetch(url, { headers: { "User-Agent": userAgent() } });
   if (!res.ok) {
-    throw new Error(`GET ${path} failed: ${res.status} ${res.statusText}`);
+    throw new Error(`GET ${url} failed: ${res.status} ${res.statusText}`);
   }
-  return res.text();
-}
-
-// The detail endpoint is the site's own AJAX call backing the card modal — it only
-// returns a body when it looks like that AJAX call (X-Requested-With + a same-site Referer).
-// A plain POST without those headers comes back empty.
-export async function getCardDetailHtml(
-  cardNumber: string,
-  refererPath: string,
-): Promise<string> {
-  await throttle();
-  const res = await fetch(`${BASE_URL}/cardlist/detail/?t=${Date.now()}`, {
-    method: "POST",
-    headers: {
-      "User-Agent": USER_AGENT,
-      "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-      "X-Requested-With": "XMLHttpRequest",
-      Referer: `${BASE_URL}${refererPath}`,
-    },
-    body: new URLSearchParams({ cardno: cardNumber }),
-  });
-  if (!res.ok) {
-    throw new Error(`POST detail ${cardNumber} failed: ${res.status} ${res.statusText}`);
-  }
-  const text = await res.text();
-  if (text === "NG") {
-    throw new Error(`Detail lookup for ${cardNumber} returned NG (unknown card number)`);
-  }
-  return text;
+  return (await res.json()) as T;
 }

@@ -1,43 +1,52 @@
 import "dotenv/config";
 import { config as loadEnvLocal } from "dotenv";
-loadEnvLocal({ path: ".env.local", override: true });
+loadEnvLocal({ path: ".env.local", override: true, quiet: true });
 
-import { getCardDetailHtml, getHtml } from "./http";
-import { parseCardDetail, parseCardNumbers, parseExpansionOptions, parseMaxPage } from "./parse";
+import { getJson } from "./http";
+import { mapCard, parseExpansions, unmappedWarningCount } from "./parse";
 import { getParallelOverrides, upsertCards, upsertExpansion } from "./supabase";
-import type { ExpansionRef, ScrapedCard } from "./types";
+import type { ApiCard, ExpansionRef, ScrapedCard } from "./types";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const onlyExpansion = args.find((a) => a.startsWith("--expansion="))?.split("=")[1];
 
-async function scrapeExpansion(expansion: ExpansionRef): Promise<ScrapedCard[]> {
-  const listPath = `/cardlist/searchresults/?title=${expansion.code}&view=text&sort=new`;
-  const firstPageHtml = await getHtml(listPath);
-  const maxPage = parseMaxPage(firstPageHtml);
-  const cardNumbers = new Set(parseCardNumbers(firstPageHtml));
+// The site's own page asks for 15 per page; the API honors larger pages, which keeps
+// the request count down (BP01's 180 cards is 2 list requests instead of 12).
+const LIST_PAGE_SIZE = 100;
 
-  for (let page = 2; page <= maxPage; page++) {
-    const fragment = await getHtml(
-      `/cardlist/cardsearch_ex?title=${expansion.code}&view=text&page=${page}&t=${Date.now()}`,
-    );
-    for (const cardNumber of parseCardNumbers(fragment)) cardNumbers.add(cardNumber);
+type ListResponse = { total: number; items: { card_number: string }[] };
+type DetailResponse = { card: ApiCard };
+
+async function listCardNumbers(expansion: ExpansionRef): Promise<string[]> {
+  const cardNumbers: string[] = [];
+  for (let page = 1; ; page++) {
+    const { total, items } = await getJson<ListResponse>("list", {
+      title: expansion.code,
+      page,
+      per_page: LIST_PAGE_SIZE,
+      sort: "new",
+    });
+    cardNumbers.push(...items.map((item) => item.card_number));
+    if (items.length === 0 || cardNumbers.length >= total) return cardNumbers;
   }
+}
 
-  console.log(`  ${expansion.code} (${expansion.nameJp}): ${cardNumbers.size} cards`);
+async function scrapeExpansion(expansion: ExpansionRef): Promise<ScrapedCard[]> {
+  const cardNumbers = await listCardNumbers(expansion);
+  console.log(`  ${expansion.code} (${expansion.nameJp}): ${cardNumbers.length} cards`);
 
   const cards: ScrapedCard[] = [];
   for (const cardNumber of cardNumbers) {
-    const detailHtml = await getCardDetailHtml(cardNumber, listPath);
-    cards.push(parseCardDetail(detailHtml, expansion));
+    const { card } = await getJson<DetailResponse>("detail", { cardno: cardNumber });
+    cards.push(mapCard(card, expansion));
   }
   return cards;
 }
 
 async function main() {
   console.log("Fetching expansion list...");
-  const cardlistHtml = await getHtml("/cardlist/");
-  let expansions = parseExpansionOptions(cardlistHtml);
+  let expansions = parseExpansions(await getJson("createSearchForm"));
   if (onlyExpansion) {
     expansions = expansions.filter((e) => e.code === onlyExpansion);
     if (expansions.length === 0) {
@@ -62,7 +71,8 @@ async function main() {
     console.log(`  wrote ${cards.length} cards for ${expansion.code}`);
   }
 
-  console.log("Done.");
+  const warnings = unmappedWarningCount();
+  console.log(warnings ? `Done, with ${warnings} unmapped value(s): see ⚠ lines above.` : "Done.");
 }
 
 main().catch((err) => {

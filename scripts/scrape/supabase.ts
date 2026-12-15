@@ -61,7 +61,7 @@ export async function upsertCards(
     blade: card.blade,
     bladeheart: card.bladeheart,
     hearts: card.hearts,
-    special_hearts: card.specialHearts,
+    special_heart: card.specialHeart,
     group: card.groupsJp,
     unit: card.unitJp ? [card.unitJp] : null,
     text_ja: card.textJp,
