@@ -191,7 +191,7 @@ export function mapCard(apiCard: ApiCard, expansion: ExpansionRef): ScrapedCard 
     specialHeart: isLive
       ? lookup(SPECIAL_HEARTS, "special heart", present(card.cost), card.card_number)
       : null,
-    groupsJp: splitList(card.work_title),
+    seriesJp: splitList(card.work_title),
     unitJp: present(card.unit_name),
     textJp: cleanText(present(card.text)),
     imageUrl: CARD_IMAGE_BASE + card.picture,

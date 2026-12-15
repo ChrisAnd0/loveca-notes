@@ -16,7 +16,14 @@ const onlyExpansion = args.find((a) => a.startsWith("--expansion="))?.split("=")
 const LIST_PAGE_SIZE = 100;
 
 type ListResponse = { total: number; items: { card_number: string }[] };
-type DetailResponse = { card: ApiCard };
+// Each detail response also lists the card's expansion(s), with release dates like "2025.02.08".
+type DetailResponse = { card: ApiCard; expansions?: { id: string; release_date?: string }[] };
+
+// "2025.02.08" -> "2025-02-08" (a Postgres date). Anything else -> null, rather than a bad date.
+function toIsoDate(value: string | undefined): string | null {
+  const match = value?.trim().match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})$/);
+  return match ? `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}` : null;
+}
 
 async function listCardNumbers(expansion: ExpansionRef): Promise<string[]> {
   const cardNumbers: string[] = [];
@@ -32,16 +39,20 @@ async function listCardNumbers(expansion: ExpansionRef): Promise<string[]> {
   }
 }
 
-async function scrapeExpansion(expansion: ExpansionRef): Promise<ScrapedCard[]> {
+async function scrapeExpansion(
+  expansion: ExpansionRef,
+): Promise<{ cards: ScrapedCard[]; releaseDate: string | null }> {
   const cardNumbers = await listCardNumbers(expansion);
   console.log(`  ${expansion.code} (${expansion.nameJp}): ${cardNumbers.length} cards`);
 
   const cards: ScrapedCard[] = [];
+  let releaseDate: string | null = null;
   for (const cardNumber of cardNumbers) {
-    const { card } = await getJson<DetailResponse>("detail", { cardno: cardNumber });
-    cards.push(mapCard(card, expansion));
+    const detail = await getJson<DetailResponse>("detail", { cardno: cardNumber });
+    cards.push(mapCard(detail.card, expansion));
+    releaseDate ??= toIsoDate(detail.expansions?.find((e) => e.id === expansion.code)?.release_date);
   }
-  return cards;
+  return { cards, releaseDate };
 }
 
 async function main() {
@@ -56,17 +67,17 @@ async function main() {
   console.log(`Found ${expansions.length} expansion(s) to scrape.${dryRun ? " (dry run)" : ""}`);
 
   for (const expansion of expansions) {
-    const cards = await scrapeExpansion(expansion);
+    const { cards, releaseDate } = await scrapeExpansion(expansion);
 
     if (dryRun) {
       console.log(JSON.stringify(cards.slice(0, 3), null, 2));
-      console.log(`  (dry run — showing first 3 of ${cards.length}, not writing to Supabase)`);
+      console.log(`  (dry run — showing first 3 of ${cards.length}; release date ${releaseDate}; not writing to Supabase)`);
       continue;
     }
 
-    const expansionId = await upsertExpansion(expansion.code, expansion.nameJp);
+    const expansionId = await upsertExpansion(expansion.code, expansion.nameJp, releaseDate);
     await upsertCards(cards, expansionId);
-    console.log(`  wrote ${cards.length} cards for ${expansion.code}`);
+    console.log(`  wrote ${cards.length} cards for ${expansion.code} (released ${releaseDate ?? "unknown"})`);
   }
 
   const warnings = unmappedWarningCount();

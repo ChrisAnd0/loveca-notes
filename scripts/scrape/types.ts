@@ -47,7 +47,8 @@ export type ScrapedCard = {
   hearts: Record<string, number> | null;
   // 特殊ハート — a Live card's single Yell-icon trigger: draw or score.
   specialHeart: string | null;
-  groupsJp: string[] | null;
+  // Series title(s), e.g. ラブライブ！サンシャイン!! — several on crossover cards.
+  seriesJp: string[] | null;
   unitJp: string | null;
   textJp: string | null;
   imageUrl: string;
