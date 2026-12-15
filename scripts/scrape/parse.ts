@@ -1,4 +1,5 @@
 import * as cheerio from "cheerio";
+import type { AnyNode } from "domhandler";
 import type { CardTypeJp, ExpansionRef, ScrapedCard } from "./types";
 
 // The <select name="title"> filter on /cardlist/ enumerates every expansion —
@@ -74,7 +75,7 @@ function normalizeText(value: string | undefined | null): string | null {
 // Card ability text is a mix of plain Japanese and inline keyword-icon <img alt="...">
 // tags (e.g. alt="登場", alt="常時"). The alt text already *is* the readable keyword,
 // so we fold each icon down to its alt text in brackets and keep everything else as-is.
-function extractTextWithIcons($el: cheerio.Cheerio<any>): string | null {
+function extractTextWithIcons($el: cheerio.Cheerio<AnyNode>): string | null {
   if ($el.length === 0) return null;
   const html = $el.html() ?? "";
   const withIconPlaceholders = html
@@ -99,7 +100,7 @@ export function parseCardDetail(
 
   // A label can repeat (e.g. crossover cards have multiple 作品名 rows), so collect
   // every <dd> per label rather than keeping only the last one seen.
-  const fields = new Map<string, cheerio.Cheerio<any>[]>();
+  const fields = new Map<string, cheerio.Cheerio<AnyNode>[]>();
   info.find(".dl-Item").each((_, el) => {
     const label = normalizeText($(el).find("dt").text());
     if (!label) return;
