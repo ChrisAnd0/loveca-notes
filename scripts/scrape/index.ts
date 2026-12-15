@@ -4,7 +4,7 @@ loadEnvLocal({ path: ".env.local", override: true, quiet: true });
 
 import { getJson } from "./http";
 import { mapCard, parseExpansions, unmappedWarningCount } from "./parse";
-import { getParallelOverrides, upsertCards, upsertExpansion } from "./supabase";
+import { upsertCards, upsertExpansion } from "./supabase";
 import type { ApiCard, ExpansionRef, ScrapedCard } from "./types";
 
 const args = process.argv.slice(2);
@@ -55,8 +55,6 @@ async function main() {
   }
   console.log(`Found ${expansions.length} expansion(s) to scrape.${dryRun ? " (dry run)" : ""}`);
 
-  const parallelOverrides = dryRun ? new Map<string, boolean>() : await getParallelOverrides();
-
   for (const expansion of expansions) {
     const cards = await scrapeExpansion(expansion);
 
@@ -67,7 +65,7 @@ async function main() {
     }
 
     const expansionId = await upsertExpansion(expansion.code, expansion.nameJp);
-    await upsertCards(cards, expansionId, parallelOverrides);
+    await upsertCards(cards, expansionId);
     console.log(`  wrote ${cards.length} cards for ${expansion.code}`);
   }
 

@@ -33,20 +33,7 @@ const CARD_TYPE_MAP: Record<string, string> = {
   エネルギー: "energy",
 };
 
-// Rarity-based is_parallel classification is right almost always, but a small set of
-// card numbers (PR reprints especially) need a manual correction — see 0004 migration.
-export async function getParallelOverrides(): Promise<Map<string, boolean>> {
-  const supabase = getAdminClient();
-  const { data, error } = await supabase.from("card_parallel_overrides").select("card_number,is_parallel");
-  if (error) throw new Error(`Fetching parallel overrides failed: ${error.message}`);
-  return new Map(data.map((row) => [row.card_number as string, row.is_parallel as boolean]));
-}
-
-export async function upsertCards(
-  cards: ScrapedCard[],
-  expansionId: string,
-  parallelOverrides: Map<string, boolean>,
-): Promise<void> {
+export async function upsertCards(cards: ScrapedCard[], expansionId: string): Promise<void> {
   if (cards.length === 0) return;
   const supabase = getAdminClient();
   const rows = cards.map((card) => ({
@@ -55,7 +42,9 @@ export async function upsertCards(
     name_ja: card.nameJp,
     expansion_id: expansionId,
     rarity: card.rarity,
-    is_parallel: parallelOverrides.get(card.cardNumber) ?? card.isParallel,
+    // Decided in mapCard: the site's flag for Members/Lives, always true for Energy.
+    // A wrong site flag on one card is fixed with a SITE_CORRECTIONS entry in parse.ts.
+    is_parallel: card.isParallel,
     cost: card.cost,
     score: card.score,
     blade: card.blade,

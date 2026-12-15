@@ -70,6 +70,54 @@ export function unmappedWarningCount(): number {
   return warned.size;
 }
 
+// Known data-entry errors on the official site, fixed before mapping. Each correction
+// applies only while the site still has the wrong value (`from`); if the site fixes its
+// data, the scraper warns that the entry is stale and can be deleted.
+type SiteCorrection = { field: keyof ApiCard; from: string; to: string; why: string };
+const SITE_CORRECTIONS: Record<string, SiteCorrection[]> = {
+  "PL!-bp4-002-SEC": [
+    {
+      field: "blade_heart",
+      from: "紫2",
+      to: "紫1",
+      why: "the printed card has one purple bladeheart, as do its R＋ and P prints",
+    },
+  ],
+};
+
+function applySiteCorrections(card: ApiCard): ApiCard {
+  const corrections = SITE_CORRECTIONS[card.card_number];
+  if (!corrections) return card;
+  const fixed = { ...card };
+  for (const { field, from, to } of corrections) {
+    if (fixed[field] === from) {
+      (fixed as Record<string, string>)[field] = to;
+    } else {
+      console.warn(
+        `  ⚠ Stale site correction for ${card.card_number}.${String(field)}: expected "${from}", ` +
+          `site now has "${fixed[field]}". If the site fixed it, remove the entry from parse.ts.`,
+      );
+    }
+  }
+  return fixed;
+}
+
+// The site mixes full-width and half-width characters in some fields as a data-entry
+// inconsistency (e.g. rarity "P＋" on 11 cards next to "P+" on 174). NFKC folds them
+// together. Card numbers are NOT normalized: they're identifiers, and the stored ones
+// keep the site's full-width ＋.
+function normalizeWidth(value: string | null): string | null {
+  return value === null ? null : value.normalize("NFKC");
+}
+
+// Some printings of the same card carry stray spaces before line breaks; trim them so
+// identical cards have identical text.
+function cleanText(value: string | null): string | null {
+  if (value === null) return null;
+  const cleaned = value.replace(/\r\n?/g, "\n").replace(/[ \t　]+\n/g, "\n").trim();
+  return cleaned || null;
+}
+
 // "-" and "" both mean "this card has none".
 function present(value: string | undefined | null): string | null {
   const trimmed = value?.trim();
@@ -95,7 +143,8 @@ function splitList(value: string | undefined): string[] | null {
   return parts.length > 0 ? parts : null;
 }
 
-export function mapCard(card: ApiCard, expansion: ExpansionRef): ScrapedCard {
+export function mapCard(apiCard: ApiCard, expansion: ExpansionRef): ScrapedCard {
+  const card = applySiteCorrections(apiCard);
   const cardTypeJp = CARD_TYPES_JP.find((t) => t === card.card_kind);
   if (!cardTypeJp) {
     throw new Error(`Unrecognized card kind "${card.card_kind}" on ${card.card_number}`);
@@ -127,8 +176,13 @@ export function mapCard(card: ApiCard, expansion: ExpansionRef): ScrapedCard {
     cardTypeJp,
     expansionCode: expansion.code,
     expansionNameJp: expansion.nameJp,
-    rarity: present(card.rare),
-    isParallel: card.parallel_param === "〇",
+    rarity: normalizeWidth(present(card.rare)),
+    // Energy is always parallel: it has no gameplay identity (like mana), so no Energy
+    // card is ever a distinct card for deckbuilding. The site flags most Energy parallel
+    // but leaves the 7 generic prints (LL-E-001..005 SD, LL-E-002/004 PR) unflagged.
+    // For Members and Lives the site's flag matches our rule: one base print per card
+    // number stem, every other print parallel.
+    isParallel: cardTypeJp === "エネルギー" || card.parallel_param === "〇",
     cost: isMember ? toNumber(card.cost) : null,
     score: isLive ? toNumber(card.blade_heart) : null,
     blade: isMember ? toNumber(card.attack) : null,
@@ -139,7 +193,7 @@ export function mapCard(card: ApiCard, expansion: ExpansionRef): ScrapedCard {
       : null,
     groupsJp: splitList(card.work_title),
     unitJp: present(card.unit_name),
-    textJp: present(card.text),
+    textJp: cleanText(present(card.text)),
     imageUrl: CARD_IMAGE_BASE + card.picture,
   };
 }
