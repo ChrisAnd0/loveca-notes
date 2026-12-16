@@ -40,7 +40,8 @@ npx supabase db push --remote               # apply them
 Sign-in is Supabase Auth with Discord. The Discord application's OAuth2
 redirect is `https://<project-ref>.supabase.co/auth/v1/callback`. Supabase's
 Redirect URLs (Authentication > URL Configuration) must include
-`http://localhost:3000/**` and `https://lovecanotes.com/**`.
+`http://localhost:3000/**` and `https://www.lovecanotes.com/**` (the site is
+served from www; the bare domain redirects there).
 
 Only admins can edit translations. Postgres enforces this (RLS policies that
 call `is_admin()`, migration 0010), so hiding admin pages is only cosmetic. To
