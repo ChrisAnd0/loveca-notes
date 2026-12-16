@@ -35,6 +35,25 @@ npx supabase db push --remote --dry-run     # preview pending migrations
 npx supabase db push --remote               # apply them
 ```
 
+## Accounts and Admins
+
+Sign-in is Supabase Auth with Discord. The Discord application's OAuth2
+redirect is `https://<project-ref>.supabase.co/auth/v1/callback`. Supabase's
+Redirect URLs (Authentication > URL Configuration) must include
+`http://localhost:3000/**` and `https://lovecanotes.com/**`.
+
+Only admins can edit translations. Postgres enforces this (RLS policies that
+call `is_admin()`, migration 0010), so hiding admin pages is only cosmetic. To
+make someone an admin, add their user id (Authentication > Users) to the
+`admins` table.
+
+```bash
+npm run test:rls   # verify the write rules as signed-out, non-admin and admin users
+```
+
+`test:rls` creates and deletes a throwaway email/password user, so keep the
+Email provider enabled in Supabase.
+
 ## Card Data
 
 Card data comes from the official card list's JSON API
