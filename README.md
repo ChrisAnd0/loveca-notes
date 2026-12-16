@@ -48,8 +48,10 @@ npm run scrape:check                           # verify the database against the
 ```
 
 - Requests are spaced 400ms apart, and temporary errors are retried.
-- Rescraping is safe: it updates rows by card number and never touches the
-  English translation columns.
+- Rescraping is safe: it updates rows by card number and never touches
+  translations. Those live in `card_translations`, one row per card-number stem
+  (the card number minus its rarity, shared by parallel prints). A trigger
+  creates the row, as `untranslated`, when a new stem's first card is inserted.
 - Values the scraper doesn't recognize (a new icon, a new heart color) print a
   ⚠ warning and are stored as null. Add them to the mapping tables in
   `scripts/scrape/parse.ts`.

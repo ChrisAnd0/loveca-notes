@@ -12,6 +12,7 @@ import { getAdminClient } from "./supabase";
 type SiteListItem = { card_number: string; expansion: string };
 type CardRow = {
   card_number: string;
+  card_stem: string;
   card_type: "member" | "live" | "energy";
   rarity: string | null;
   is_parallel: boolean;
@@ -25,6 +26,8 @@ type CardRow = {
 
 // The card number minus its rarity suffix: what makes cards "the same card" for
 // deckbuilding. PL!N-sd1-001-SD and PL!N-sd1-001-P share the stem PL!N-sd1-001.
+// Must match card_stem_of() in supabase/migrations/0009_card_translations.sql; the
+// "Translations" checks below verify that it does.
 const stemOf = (cardNumber: string) => cardNumber.replace(/-[^-]+$/, "");
 
 let failures = 0;
@@ -69,15 +72,19 @@ async function fetchAll<T>(table: string, columns: string): Promise<T[]> {
 
 async function main() {
   console.log("Fetching the site catalog and the database...");
-  const [site, cards, expansions] = await Promise.all([
+  const [site, cards, expansions, translations] = await Promise.all([
     fetchSiteCatalog(),
     fetchAll<CardRow>(
       "cards",
-      "card_number,card_type,rarity,is_parallel,cost,score,series,text_jp,image_url,expansion_id",
+      "card_number,card_stem,card_type,rarity,is_parallel,cost,score,series,text_jp,image_url,expansion_id",
     ),
     fetchAll<{ id: string; code: string; release_date: string | null }>(
       "expansions",
       "id,code,release_date",
+    ),
+    fetchAll<{ card_stem: string; status: "untranslated" | "draft" | "reviewed" }>(
+      "card_translations",
+      "card_stem,status",
     ),
   ]);
   const codeOf = new Map(expansions.map((e) => [e.id, e.code]));
@@ -101,7 +108,7 @@ async function main() {
   console.log("\nCard rules");
   const baseCounts = new Map<string, number>();
   for (const c of cards.filter((c) => c.card_type !== "energy")) {
-    const stem = stemOf(c.card_number);
+    const stem = c.card_stem;
     baseCounts.set(stem, (baseCounts.get(stem) ?? 0) + (c.is_parallel ? 0 : 1));
   }
   check(
@@ -109,6 +116,18 @@ async function main() {
     [...baseCounts].filter(([, n]) => n !== 1).map(([stem, n]) => `${stem}: ${n} base prints`),
   );
   check("Energy cards not marked parallel", cards.filter((c) => c.card_type === "energy" && !c.is_parallel).map((c) => c.card_number));
+
+  console.log("\nTranslations");
+  check("cards whose database stem differs from stemOf()", cards.filter((c) => c.card_stem !== stemOf(c.card_number)).map((c) => `${c.card_number}: ${c.card_stem}`));
+  const statusOf = new Map(translations.map((t) => [t.card_stem, t.status]));
+  check("card stems without a translation row", [...new Set(cards.filter((c) => !statusOf.has(c.card_stem)).map((c) => c.card_stem))]);
+  const cardStems = new Set(cards.map((c) => c.card_stem));
+  note("translation rows whose cards are all gone", translations.filter((t) => !cardStems.has(t.card_stem)).map((t) => t.card_stem));
+  const byStatus = count([...baseCounts.keys()].map((stem) => statusOf.get(stem) ?? "missing"));
+  console.log(
+    `  info  Member/Live translations: ${byStatus.reviewed ?? 0} reviewed, ${byStatus.draft ?? 0} draft, ` +
+      `${byStatus.untranslated ?? 0} untranslated, of ${baseCounts.size} cards`,
+  );
 
   console.log("\nData quality");
   check("rarities with full-width characters", cards.filter((c) => c.rarity !== c.rarity?.normalize("NFKC")).map((c) => `${c.card_number}: ${c.rarity}`));
