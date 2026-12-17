@@ -213,6 +213,7 @@ export function mapCard(apiCard: ApiCard, expansion: ExpansionRef): ScrapedCard 
       ? lookup(SPECIAL_HEARTS, "special heart", present(card.cost), card.card_number)
       : null,
     seriesJp: splitList(card.work_title),
+    idolGroupJp: splitList(card.group_name),
     unitJp: present(card.unit_name),
     textJp: cleanText(present(card.text)),
     imageUrl: CARD_IMAGE_BASE + card.picture,

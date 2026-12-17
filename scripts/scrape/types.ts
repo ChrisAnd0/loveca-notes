@@ -20,6 +20,7 @@ export type ApiCard = {
   blade_heart: string; // Member: bladeheart. Live: score
   heart0: string; // heart0..heart06: per-color heart counts (0 = colorless/無)
   work_title: string; // series title(s), "/"-joined on crossover cards
+  group_name: string; // idol group(s), e.g. "μ's"; "/"-joined on crossover cards
   unit_name: string;
   text: string;
   parallel_param: string; // "〇" when the site classifies the print as a parallel
@@ -49,6 +50,8 @@ export type ScrapedCard = {
   specialHeart: string | null;
   // Series title(s), e.g. ラブライブ！サンシャイン!! — several on crossover cards.
   seriesJp: string[] | null;
+  // Idol group(s), e.g. Aqours, 虹ヶ咲 (short forms, as in card text). Several on crossovers.
+  idolGroupJp: string[] | null;
   unitJp: string | null;
   textJp: string | null;
   imageUrl: string;

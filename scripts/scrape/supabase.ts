@@ -56,6 +56,7 @@ export async function upsertCards(cards: ScrapedCard[], expansionId: string): Pr
     hearts: card.hearts,
     special_heart: card.specialHeart,
     series: card.seriesJp,
+    idol_group: card.idolGroupJp,
     unit: card.unitJp ? [card.unitJp] : null,
     text_jp: card.textJp,
     image_url: card.imageUrl,
