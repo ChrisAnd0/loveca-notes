@@ -5,7 +5,7 @@ const API_BASE = "https://llofficial-cardgame.com/manage/card-list-user";
 
 // Identify honestly as a bot. SCRAPER_CONTACT (optional, set in .env.local) appends a
 // contact address so the site's operators can reach us; leave it unset to omit it.
-function userAgent(): string {
+export function userAgent(): string {
   const contact = process.env.SCRAPER_CONTACT?.trim();
   return `LovecaNotesBot/0.2 (+https://lovecanotes.com; fan project card data mirror${contact ? `; contact ${contact}` : ""})`;
 }
