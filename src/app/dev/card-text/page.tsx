@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { CARD_TEXT_SIZE, CardIcon } from "@/components/card-text/card-icon";
+import { KeywordBadge } from "@/components/card-text/card-text";
 import { GLOSSARY } from "@/lib/card-text/glossary";
+import { TokenizerPlayground } from "./tokenizer-playground";
 
 // Dev-only test page for the card text renderer. 404s in production builds.
-// For now it shows every glossary icon, alone and inside a line of text; once the
-// tokenizer exists it'll render real cards' text too.
+// A tokenizer playground (type text, see how it splits), then every glossary icon,
+// alone and inside a line of text.
 export default function CardTextDevPage() {
   if (process.env.NODE_ENV === "production") notFound();
 
@@ -13,12 +15,17 @@ export default function CardTextDevPage() {
       <h1 className="text-2xl font-semibold tracking-tight">Card text renderer (dev)</h1>
 
       <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-medium">Tokenizer playground</h2>
+        <TokenizerPlayground />
+      </section>
+
+      <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">Every glossary icon</h2>
         <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
           {GLOSSARY.map((entry) => (
             <li key={entry.id} className="flex items-center gap-2 text-sm">
               <CardIcon entry={entry} />
-              <span>{entry.labelEn}</span>
+              {entry.badge ? <KeywordBadge entry={entry} /> : <span>{entry.labelEn}</span>}
               <span className="text-muted-foreground">{entry.tokensJp[0]}</span>
             </li>
           ))}

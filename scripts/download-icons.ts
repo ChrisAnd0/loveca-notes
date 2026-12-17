@@ -7,9 +7,15 @@
 // The glossary is the list of files: add an entry there, then rerun this. Files that
 // are already downloaded are skipped; pass --force to fetch them all again (say, if
 // the site redraws its icons).
+//
+// Each image is trimmed of its transparent padding as it is saved. The official files
+// pad their symbols unevenly (a heart fills 69% of its image, a bladeheart 59%, Energy
+// 49%), so at one image size they looked different sizes. Trimmed, <CardIcon> can
+// fit every symbol to the same box.
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { GLOSSARY, OFFICIAL_ICON_URL, iconSrc } from "../src/lib/card-text/glossary";
 import { userAgent } from "./scrape/http";
 
@@ -40,7 +46,8 @@ async function main() {
       // A missing file sometimes comes back as a 200 HTML error page: check it's an image.
       const type = res.headers.get("content-type") ?? "";
       if (!type.startsWith("image/")) throw new Error(`not an image (${type || "no content-type"})`);
-      await writeFile(outPath, Buffer.from(await res.arrayBuffer()));
+      const trimmed = await sharp(Buffer.from(await res.arrayBuffer())).trim({ threshold: 10 }).png().toBuffer();
+      await writeFile(outPath, trimmed);
       fetched++;
       console.log(`  ✓ ${file}`);
     } catch (err) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GLOSSARY, type GlossaryEntry } from "./glossary";
-import { buildTokenTable, tokenize, type Segment } from "./tokenize";
+import { buildTokenTable, dropSpacesAfterKeywords, isKeyword, tokenize, type Segment } from "./tokenize";
 
 // A compact view of segments for readable assertions: plain text as itself,
 // tokens as "#id". e.g. ["#entry", "#energy", "を支払う"]
@@ -103,11 +103,45 @@ describe("the glossary", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("gives every keyword entry badge colors, and no icon entry any", () => {
+    for (const entry of GLOSSARY) {
+      expect(entry.badge !== undefined, entry.id).toBe(isKeyword(entry));
+    }
+  });
+
   it("would refuse an ambiguous spelling", () => {
     const clash: GlossaryEntry[] = [
       { id: "a", kind: "icon", tokensJp: ["[X]"], labelEn: "A", officialIcon: "a.png" },
       { id: "b", kind: "icon", tokensJp: ["[Y]"], labelEn: "B", aliasesEn: ["x"], officialIcon: "b.png" },
     ];
     expect(() => buildTokenTable(clash)).toThrow(/claimed by both "a" and "b"/);
+  });
+});
+
+describe("dropSpacesAfterKeywords", () => {
+  const spaced = (text: string) => shape(dropSpacesAfterKeywords(tokenize(text)));
+
+  it("drops spaces between and after keyword badges", () => {
+    expect(spaced("[Entry] [1/Turn] Pay [E][E]: draw.")).toEqual(["#entry", "#turn-1", "Pay ", "#energy", "#energy", ": draw."]);
+  });
+
+  it("renders spaced and unspaced text the same", () => {
+    expect(spaced("[Entry] [1/Turn] Pay")).toEqual(spaced("[Entry][1/Turn]Pay"));
+  });
+
+  it("keeps the spaces around icons, which are words", () => {
+    expect(spaced("gain [Blade] and [Pink Heart].")).toEqual(["gain ", "#blade", " and ", "#heart-pink", "."]);
+  });
+
+  it("keeps line breaks beside keywords", () => {
+    expect(spaced("[Entry]Draw.\n[Live Start]Gain.")).toEqual(["#entry", "Draw.\n", "#live-start", "Gain."]);
+  });
+
+  it("keeps the space before a keyword mentioned mid-sentence", () => {
+    expect(spaced("a member with [Live Start] abilities")).toEqual(["a member with ", "#live-start", "abilities"]);
+  });
+
+  it("drops ideographic spaces too", () => {
+    expect(spaced("【登場】　カードを引く")).toEqual(["#entry", "カードを引く"]);
   });
 });

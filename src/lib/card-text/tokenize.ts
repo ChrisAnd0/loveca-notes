@@ -75,3 +75,31 @@ export function tokenize(text: string, table: Map<string, GlossaryEntry> = TOKEN
   if (textStart < text.length) segments.push({ kind: "text", text: text.slice(textStart) });
   return segments;
 }
+
+/** Keyword badges: ability types, position conditions and usage limits. */
+export function isKeyword(entry: GlossaryEntry): boolean {
+  return entry.kind !== "icon";
+}
+
+function isKeywordSegment(segment: Segment | undefined): boolean {
+  return segment?.kind === "token" && isKeyword(segment.entry);
+}
+
+// The spacing rule (see glossary.ts): keyword badges take no spaces after them, and
+// the renderer gives them their own right margin. So a space typed after one is dropped,
+// and "[Entry] [1/Turn] Pay" renders the same as "[Entry][1/Turn]Pay". Only spaces,
+// not line breaks. Spaces BEFORE a keyword stay: one mentioned mid-sentence ("with
+// [Live Start] abilities") still needs the space after "with".
+export function dropSpacesAfterKeywords(segments: Segment[]): Segment[] {
+  const result: Segment[] = [];
+  segments.forEach((segment, i) => {
+    if (segment.kind === "token") {
+      result.push(segment);
+      return;
+    }
+    let text = segment.text;
+    if (isKeywordSegment(segments[i - 1])) text = text.replace(/^[ \t\u3000]+/, "");
+    if (text) result.push({ kind: "text", text });
+  });
+  return result;
+}

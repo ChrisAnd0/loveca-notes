@@ -7,6 +7,14 @@
 // with every detail response. That map is the authority for which tokens exist; the
 // counts in comments are uses across the 1,143 base cards with text (2026-12-16).
 // The English names are Chris's terminology decisions; the comments say why.
+//
+// Spacing in English text (Japanese has no spaces, so there's nothing to copy):
+// - Keyword badges (ability, condition, limit) take no spaces between or after them,
+//   as on the printed card: "[Entry][1/Turn]Pay [E][E]: draw a card." The renderer
+//   gives badges their own margin and ignores stray spaces after them, so a typed
+//   space still looks the same; the rule just keeps the source text consistent.
+// - Icons inside a sentence are words, with normal spacing: "gain [Blade] and [Pink Heart]".
+// - Repeated icons sit together, like a cost: "[E][E]", "[ALL Heart][ALL Heart]".
 
 export type TokenKind =
   | "ability" // the ability type every ability starts with: 【登場】, 【常時】, ...
@@ -29,6 +37,9 @@ export type GlossaryEntry = {
    *  `${id}.png` (see iconSrc). Keyword badges have Japanese text baked into their
    *  images, so English text renders those as our own badges instead. */
   officialIcon: string;
+  /** Keyword entries only (every kind but "icon"): the English badge's colors, read
+   *  from the official badge image (background, then text). Tested to be present. */
+  badge?: { bg: string; fg: string };
 };
 
 // Where the icons come from. Only `npm run icons` (scripts/download-icons.ts) uses it.
@@ -48,23 +59,23 @@ export function iconSrc(entry: GlossaryEntry): string {
 export const GLOSSARY: GlossaryEntry[] = [
   // Ability types. Spelled out, like Loveca's own two-kanji badges, rather than
   // Weiss Schwarz/Vanguard's ACT/CONT/AUTO. No "On": the badges name a moment.
-  { id: "entry", kind: "ability", tokensJp: ["【登場】"], labelEn: "Entry", officialIcon: "toujyou.png" }, // 420
-  { id: "live-start", kind: "ability", tokensJp: ["【ライブ開始時】"], labelEn: "Live Start", officialIcon: "live_start.png" }, // 369
-  { id: "live-success", kind: "ability", tokensJp: ["【ライブ成功時】"], labelEn: "Live Success", officialIcon: "live_success.png" }, // 171
-  { id: "activate", kind: "ability", tokensJp: ["【起動】"], labelEn: "Activate", officialIcon: "kidou.png" }, // 182
-  { id: "continuous", kind: "ability", tokensJp: ["【常時】"], labelEn: "Continuous", officialIcon: "jyouji.png" }, // 181
-  { id: "auto", kind: "ability", tokensJp: ["【自動】"], labelEn: "Auto", officialIcon: "jidou.png" }, // 106
+  { id: "entry", kind: "ability", tokensJp: ["【登場】"], labelEn: "Entry", officialIcon: "toujyou.png", badge: { bg: "#d01b79", fg: "#ffffff" } }, // 420
+  { id: "live-start", kind: "ability", tokensJp: ["【ライブ開始時】"], labelEn: "Live Start", officialIcon: "live_start.png", badge: { bg: "#ed783e", fg: "#ffffff" } }, // 369
+  { id: "live-success", kind: "ability", tokensJp: ["【ライブ成功時】"], labelEn: "Live Success", officialIcon: "live_success.png", badge: { bg: "#e73820", fg: "#ffffff" } }, // 171
+  { id: "activate", kind: "ability", tokensJp: ["【起動】"], labelEn: "Activate", officialIcon: "kidou.png", badge: { bg: "#3db8eb", fg: "#ffffff" } }, // 182
+  { id: "continuous", kind: "ability", tokensJp: ["【常時】"], labelEn: "Continuous", officialIcon: "jyouji.png", badge: { bg: "#784799", fg: "#ffffff" } }, // 181
+  { id: "auto", kind: "ability", tokensJp: ["【自動】"], labelEn: "Auto", officialIcon: "jidou.png", badge: { bg: "#0da95f", fg: "#ffffff" } }, // 106
 
   // Position conditions. [センター] is a one-card site typo for 【センター】.
-  { id: "center", kind: "condition", tokensJp: ["【センター】", "[センター]"], labelEn: "Center", officialIcon: "center.png" }, // 24 + 1
-  { id: "left-side", kind: "condition", tokensJp: ["【左サイド】"], labelEn: "Left Side", officialIcon: "leftside.png" }, // 8
-  { id: "right-side", kind: "condition", tokensJp: ["【右サイド】"], labelEn: "Right Side", officialIcon: "rightside.png" }, // 7
+  { id: "center", kind: "condition", tokensJp: ["【センター】", "[センター]"], labelEn: "Center", officialIcon: "center.png", badge: { bg: "#8ec31f", fg: "#ffffff" } }, // 24 + 1
+  { id: "left-side", kind: "condition", tokensJp: ["【左サイド】"], labelEn: "Left Side", officialIcon: "leftside.png", badge: { bg: "#00aebf", fg: "#ffffff" } }, // 8
+  { id: "right-side", kind: "condition", tokensJp: ["【右サイド】"], labelEn: "Right Side", officialIcon: "rightside.png", badge: { bg: "#ec739c", fg: "#ffffff" } }, // 7
 
   // Usage limits. Written out on the badge (Loveca's badges favor clarity over
   // brevity); 1/Turn is the quick way to type it.
-  { id: "turn-1", kind: "limit", tokensJp: ["[ターン1回]", "【ターン1回】"], labelEn: "1 per Turn", aliasesEn: ["1/Turn", "Once per Turn"], officialIcon: "turn1.png" }, // 155 + 4
-  { id: "turn-2", kind: "limit", tokensJp: ["[ターン2回]"], labelEn: "2 per Turn", aliasesEn: ["2/Turn", "Twice per Turn"], officialIcon: "turn2.png" }, // 7
-  { id: "turn-3", kind: "limit", tokensJp: ["[ターン3回]"], labelEn: "3 per Turn", aliasesEn: ["3/Turn"], officialIcon: "turn3.png" }, // 1
+  { id: "turn-1", kind: "limit", tokensJp: ["[ターン1回]", "【ターン1回】"], labelEn: "1 per Turn", aliasesEn: ["1/Turn", "Once per Turn"], officialIcon: "turn1.png", badge: { bg: "#ede700", fg: "#784799" } }, // 155 + 4
+  { id: "turn-2", kind: "limit", tokensJp: ["[ターン2回]"], labelEn: "2 per Turn", aliasesEn: ["2/Turn", "Twice per Turn"], officialIcon: "turn2.png", badge: { bg: "#784799", fg: "#ede700" } }, // 7
+  { id: "turn-3", kind: "limit", tokensJp: ["[ターン3回]"], labelEn: "3 per Turn", aliasesEn: ["3/Turn"], officialIcon: "turn3.png", badge: { bg: "#0075c1", fg: "#ede700" } }, // 1
 
   // Icons. Language-neutral, so English text shows the official images too.
   { id: "energy", kind: "icon", tokensJp: ["[E]"], labelEn: "Energy", aliasesEn: ["E"], officialIcon: "icon_energy.png" }, // 199
