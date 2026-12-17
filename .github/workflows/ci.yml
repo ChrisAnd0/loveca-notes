@@ -1,0 +1,37 @@
+# Checks every push and pull request: lint, unit tests, production build.
+# Vercel deploys separately; this tells you whether a commit is sound.
+#
+# Needs no secrets: the build never contacts Supabase (the app only reads its env
+# vars when a request comes in). Deliberately NOT run here: `npm run test:rls`,
+# which writes to the production database.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# A newer push to the same branch cancels the older run, which no longer matters.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # Vitest 5 needs Node 24.15+
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
