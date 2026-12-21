@@ -117,5 +117,977 @@
     ],
     "nameJp": "決意の光",
     "nameEn": "Ketsui no Hikari"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-037"
+    ],
+    "nameJp": "Wake up, Challenger!!",
+    "nameEn": "Wake up, Challenger!!"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-038"
+    ],
+    "nameJp": "Aqours☆HEROES",
+    "nameEn": "Aqours☆HEROES"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-039"
+    ],
+    "nameJp": "ホップ・ステップ・ワーイ！",
+    "nameEn": "Hop Step Waai!"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-040"
+    ],
+    "nameJp": "Braveheart Coaster",
+    "nameEn": "Braveheart Coaster"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-041"
+    ],
+    "nameJp": "Amazing Travel DNA",
+    "nameEn": "Amazing Travel DNA"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-042"
+    ],
+    "nameJp": "New Romantic Sailors",
+    "nameEn": "New Romantic Sailors"
+  },
+  {
+    "stems": [
+      "PL!-bp8-019"
+    ],
+    "nameJp": "友情ノーチェンジ",
+    "nameEn": "Yuujou No Change"
+  },
+  {
+    "stems": [
+      "PL!-bp8-020"
+    ],
+    "nameJp": "ぶる～べりぃ♡とれいん",
+    "nameEn": "Blueberry♡Train"
+  },
+  {
+    "stems": [
+      "PL!-bp5-019",
+      "PL!-bp8-021"
+    ],
+    "nameJp": "それは僕たちの奇跡",
+    "nameEn": "Sore wa Bokutachi no Kiseki"
+  },
+  {
+    "stems": [
+      "PL!-bp8-022"
+    ],
+    "nameJp": "Hello,星を数えて",
+    "nameEn": "Hello, Hoshi wo Kazoete"
+  },
+  {
+    "stems": [
+      "PL!-bp3-020",
+      "PL!-bp8-023"
+    ],
+    "nameJp": "Snow halation",
+    "nameEn": "Snow halation"
+  },
+  {
+    "stems": [
+      "PL!-bp5-021",
+      "PL!-bp8-024"
+    ],
+    "nameJp": "SUNNY DAY SONG",
+    "nameEn": "SUNNY DAY SONG"
+  },
+  {
+    "stems": [
+      "PL!-bp8-025"
+    ],
+    "nameJp": "にこぷり♡女子道",
+    "nameEn": "Nico Puri♡Joshi Dou"
+  },
+  {
+    "stems": [
+      "PL!N-bp1-025",
+      "PL!N-bp8-025"
+    ],
+    "nameJp": "虹色Passions！",
+    "nameEn": "Nijiiro Passions!"
+  },
+  {
+    "stems": [
+      "PL!N-bp1-027",
+      "PL!N-bp8-026"
+    ],
+    "nameJp": "Solitude Rain",
+    "nameEn": "Solitude Rain"
+  },
+  {
+    "stems": [
+      "PL!N-bp8-027"
+    ],
+    "nameJp": "約束になれ僕らの歌",
+    "nameEn": "Yakusoku ni Nare Bokura no Uta"
+  },
+  {
+    "stems": [
+      "PL!N-bp8-028"
+    ],
+    "nameJp": "Dress Code",
+    "nameEn": "Dress Code"
+  },
+  {
+    "stems": [
+      "PL!N-bp8-029"
+    ],
+    "nameJp": "Circle of Love",
+    "nameEn": "Circle of Love"
+  },
+  {
+    "stems": [
+      "PL!N-bp8-030"
+    ],
+    "nameJp": "Stay",
+    "nameEn": "Stay"
+  },
+  {
+    "stems": [
+      "PL!N-bp1-029",
+      "PL!N-bp8-031"
+    ],
+    "nameJp": "Eutopia",
+    "nameEn": "Eutopia"
+  },
+  {
+    "stems": [
+      "PL!HS-bp2-019",
+      "PL!HS-bp8-017"
+    ],
+    "nameJp": "Bloom the smile, Bloom the dream!",
+    "nameEn": "Bloom the smile, Bloom the dream!"
+  },
+  {
+    "stems": [
+      "PL!HS-bp1-021",
+      "PL!HS-bp8-018"
+    ],
+    "nameJp": "Holiday∞Holiday",
+    "nameEn": "Holiday∞Holiday"
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-019"
+    ],
+    "nameJp": "不思議と君とライブラリー",
+    "nameEn": "Fushigi to Kimi to Library"
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-020"
+    ],
+    "nameJp": "アイシイ",
+    "nameEn": "Aishii",
+    "note": "Romanized as written. I don't know if the song has an established English spelling."
+  },
+  {
+    "stems": [
+      "PL!HS-bp2-026",
+      "PL!HS-bp8-021"
+    ],
+    "nameJp": "みらくりえーしょん",
+    "nameEn": "Miracreation",
+    "note": "A Mira-Cra Park! pun on \"miracle\" + \"creation\". Romanized as one word."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-022"
+    ],
+    "nameJp": "トモダチになれる場所",
+    "nameEn": "Tomodachi ni Nareru Basho"
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-023"
+    ],
+    "nameJp": "EdelinieN",
+    "nameEn": "EdelinieN"
+  },
+  {
+    "stems": [
+      "PL!S-sd1-020"
+    ],
+    "nameJp": "JIMO-AI Dash!",
+    "nameEn": "JIMO-AI Dash!"
+  },
+  {
+    "stems": [
+      "PL!S-sd1-022"
+    ],
+    "nameJp": "Jump up HIGH!!",
+    "nameEn": "Jump up HIGH!!"
+  },
+  {
+    "stems": [
+      "PL!-bp6-019"
+    ],
+    "nameJp": "Music S.T.A.R.T!!",
+    "nameEn": "Music S.T.A.R.T!!"
+  },
+  {
+    "stems": [
+      "PL!-bp6-021"
+    ],
+    "nameJp": "Wonderful Rush",
+    "nameEn": "Wonderful Rush"
+  },
+  {
+    "stems": [
+      "PL!N-pb1-037"
+    ],
+    "nameJp": "Cara Tesoro",
+    "nameEn": "Cara Tesoro"
+  },
+  {
+    "stems": [
+      "PL!N-pb1-038"
+    ],
+    "nameJp": "PHOENIX",
+    "nameEn": "PHOENIX"
+  },
+  {
+    "stems": [
+      "PL!N-pb1-041"
+    ],
+    "nameJp": "PASTEL",
+    "nameEn": "PASTEL"
+  },
+  {
+    "stems": [
+      "PL!N-pb1-042"
+    ],
+    "nameJp": "Eternalize Love!!",
+    "nameEn": "Eternalize Love!!"
+  },
+  {
+    "stems": [
+      "PL!S-bp6-019"
+    ],
+    "nameJp": "Step! ZERO to ONE",
+    "nameEn": "Step! ZERO to ONE"
+  },
+  {
+    "stems": [
+      "PL!SP-bp2-025"
+    ],
+    "nameJp": "Bubble Rise",
+    "nameEn": "Bubble Rise"
+  },
+  {
+    "stems": [
+      "PL!SP-bp2-027"
+    ],
+    "nameJp": "UNIVERSE!!",
+    "nameEn": "UNIVERSE!!"
+  },
+  {
+    "stems": [
+      "PL!N-pb1-039"
+    ],
+    "nameJp": "Stellar Stream",
+    "nameEn": "Stellar Stream"
+  },
+  {
+    "stems": [
+      "LL-bp5-001"
+    ],
+    "nameJp": "Live with a smile!",
+    "nameEn": "Live with a smile!"
+  },
+  {
+    "stems": [
+      "PL!HS-bp2-020"
+    ],
+    "nameJp": "Link to the FUTURE",
+    "nameEn": "Link to the FUTURE"
+  },
+  {
+    "stems": [
+      "PL!HS-bp2-023"
+    ],
+    "nameJp": "Mirage Voyage",
+    "nameEn": "Mirage Voyage"
+  },
+  {
+    "stems": [
+      "PL!SP-pb1-025",
+      "PL!SP-pb2-050"
+    ],
+    "nameJp": "Jellyfish",
+    "nameEn": "Jellyfish"
+  },
+  {
+    "stems": [
+      "PL!SP-pb1-026"
+    ],
+    "nameJp": "Jump Into the New World",
+    "nameEn": "Jump Into the New World"
+  },
+  {
+    "stems": [
+      "PL!N-bp1-026"
+    ],
+    "nameJp": "Poppin' Up!",
+    "nameEn": "Poppin' Up!"
+  },
+  {
+    "stems": [
+      "PL!N-bp1-028"
+    ],
+    "nameJp": "Butterfly",
+    "nameEn": "Butterfly"
+  },
+  {
+    "stems": [
+      "PL!SP-bp1-023",
+      "PL!SP-bp7-023"
+    ],
+    "nameJp": "START!! True dreams",
+    "nameEn": "START!! True dreams"
+  },
+  {
+    "stems": [
+      "PL!SP-bp1-024"
+    ],
+    "nameJp": "Tiny Stars",
+    "nameEn": "Tiny Stars"
+  },
+  {
+    "stems": [
+      "PL!SP-bp1-025"
+    ],
+    "nameJp": "Starlight Prologue",
+    "nameEn": "Starlight Prologue"
+  },
+  {
+    "stems": [
+      "PL!HS-bp1-019"
+    ],
+    "nameJp": "Dream Believers",
+    "nameEn": "Dream Believers"
+  },
+  {
+    "stems": [
+      "PL!HS-bp1-020"
+    ],
+    "nameJp": "365 Days",
+    "nameEn": "365 Days"
+  },
+  {
+    "stems": [
+      "PL!HS-bp1-022",
+      "PL!HS-cl1-010"
+    ],
+    "nameJp": "AWOKE",
+    "nameEn": "AWOKE"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-025",
+      "PL!N-sd1-025"
+    ],
+    "nameJp": "Colorful Dreams! Colorful Smiles!",
+    "nameEn": "Colorful Dreams! Colorful Smiles!"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-026",
+      "PL!N-sd1-027"
+    ],
+    "nameJp": "Just Believe!!!",
+    "nameEn": "Just Believe!!!"
+  },
+  {
+    "stems": [
+      "PL!N-sd1-028"
+    ],
+    "nameJp": "Dream with You",
+    "nameEn": "Dream with You"
+  },
+  {
+    "stems": [
+      "PL!SP-bp7-024",
+      "PL!SP-sd1-023"
+    ],
+    "nameJp": "WE WILL!!",
+    "nameEn": "WE WILL!!"
+  },
+  {
+    "stems": [
+      "PL!S-PR-022",
+      "PL!S-bp7-020"
+    ],
+    "nameJp": "HAPPY PARTY TRAIN",
+    "nameEn": "HAPPY PARTY TRAIN"
+  },
+  {
+    "stems": [
+      "PL!S-bp2-019",
+      "PL!S-cl1-013"
+    ],
+    "nameJp": "WATER BLUE NEW WORLD",
+    "nameEn": "WATER BLUE NEW WORLD"
+  },
+  {
+    "stems": [
+      "PL!S-bp2-020"
+    ],
+    "nameJp": "DREAMY COLOR",
+    "nameEn": "DREAMY COLOR"
+  },
+  {
+    "stems": [
+      "PL!-bp4-019"
+    ],
+    "nameJp": "Angelic Angel",
+    "nameEn": "Angelic Angel"
+  },
+  {
+    "stems": [
+      "PL!-bp4-020"
+    ],
+    "nameJp": "Love wing bell",
+    "nameEn": "Love wing bell"
+  },
+  {
+    "stems": [
+      "PL!-bp4-021"
+    ],
+    "nameJp": "?←HEARTBEAT",
+    "nameEn": "?←HEARTBEAT"
+  },
+  {
+    "stems": [
+      "PL!-bp4-022"
+    ],
+    "nameJp": "No brand girls",
+    "nameEn": "No brand girls"
+  },
+  {
+    "stems": [
+      "PL!-bp6-020"
+    ],
+    "nameJp": "Dancing stars on me!",
+    "nameEn": "Dancing stars on me!"
+  },
+  {
+    "stems": [
+      "PL!-bp6-022"
+    ],
+    "nameJp": "Dreamin' Go! Go!!",
+    "nameEn": "Dreamin' Go! Go!!"
+  },
+  {
+    "stems": [
+      "PL!-bp6-023"
+    ],
+    "nameJp": "sweet&sweet holiday",
+    "nameEn": "sweet&sweet holiday"
+  },
+  {
+    "stems": [
+      "PL!S-bp6-021"
+    ],
+    "nameJp": "MIRAI TICKET",
+    "nameEn": "MIRAI TICKET"
+  },
+  {
+    "stems": [
+      "PL!S-bp6-023"
+    ],
+    "nameJp": "GALAXY HidE and SeeK",
+    "nameEn": "GALAXY HidE and SeeK"
+  },
+  {
+    "stems": [
+      "PL!HS-bp6-029"
+    ],
+    "nameJp": "Proof",
+    "nameEn": "Proof"
+  },
+  {
+    "stems": [
+      "PL!SP-sd2-025"
+    ],
+    "nameJp": "Aspire",
+    "nameEn": "Aspire"
+  },
+  {
+    "stems": [
+      "PL!HS-cl1-012",
+      "PL!HS-pb1-030"
+    ],
+    "nameJp": "Edelied",
+    "nameEn": "Edelied"
+  },
+  {
+    "stems": [
+      "PL!HS-pb1-028"
+    ],
+    "nameJp": "COMPASS",
+    "nameEn": "COMPASS"
+  },
+  {
+    "stems": [
+      "PL!-bp5-020"
+    ],
+    "nameJp": "Wonder zone",
+    "nameEn": "Wonder zone"
+  },
+  {
+    "stems": [
+      "PL!-bp5-022"
+    ],
+    "nameJp": "A song for You! You? You!!",
+    "nameEn": "A song for You! You? You!!"
+  },
+  {
+    "stems": [
+      "PL!-bp5-024"
+    ],
+    "nameJp": "Private Wars",
+    "nameEn": "Private Wars"
+  },
+  {
+    "stems": [
+      "PL!S-bp5-019"
+    ],
+    "nameJp": "not ALONE not HITORI",
+    "nameEn": "not ALONE not HITORI"
+  },
+  {
+    "stems": [
+      "PL!S-bp5-020"
+    ],
+    "nameJp": "Landing action Yeah!!",
+    "nameEn": "Landing action Yeah!!"
+  },
+  {
+    "stems": [
+      "PL!S-bp5-022"
+    ],
+    "nameJp": "SELF CONTROL!!",
+    "nameEn": "SELF CONTROL!!"
+  },
+  {
+    "stems": [
+      "PL!S-bp5-023"
+    ],
+    "nameJp": "Awaken the power",
+    "nameEn": "Awaken the power"
+  },
+  {
+    "stems": [
+      "PL!N-bp5-025"
+    ],
+    "nameJp": "SINGING, DREAMING, NOW!",
+    "nameEn": "SINGING, DREAMING, NOW!"
+  },
+  {
+    "stems": [
+      "PL!N-bp5-026"
+    ],
+    "nameJp": "TOKIMEKI Runners",
+    "nameEn": "TOKIMEKI Runners"
+  },
+  {
+    "stems": [
+      "PL!N-bp5-028"
+    ],
+    "nameJp": "CHASE!",
+    "nameEn": "CHASE!"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-025"
+    ],
+    "nameJp": "VIVID WORLD",
+    "nameEn": "VIVID WORLD"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-026"
+    ],
+    "nameJp": "DIVE!",
+    "nameEn": "DIVE!"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-027"
+    ],
+    "nameJp": "EMOTION",
+    "nameEn": "EMOTION"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-028"
+    ],
+    "nameJp": "stars we chase",
+    "nameEn": "stars we chase"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-029"
+    ],
+    "nameJp": "Rise Up High!",
+    "nameEn": "Rise Up High!"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-030"
+    ],
+    "nameJp": "Daydream Mermaid",
+    "nameEn": "Daydream Mermaid"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-031"
+    ],
+    "nameJp": "NEO SKY, NEO MAP!",
+    "nameEn": "NEO SKY, NEO MAP!"
+  },
+  {
+    "stems": [
+      "PL!N-bp4-032"
+    ],
+    "nameJp": "Blue!",
+    "nameEn": "Blue!"
+  },
+  {
+    "stems": [
+      "PL!SP-pb2-046"
+    ],
+    "nameJp": "Butterfly Wing",
+    "nameEn": "Butterfly Wing"
+  },
+  {
+    "stems": [
+      "PL!SP-bp4-023"
+    ],
+    "nameJp": "Dazzling Game",
+    "nameEn": "Dazzling Game"
+  },
+  {
+    "stems": [
+      "PL!SP-bp4-025"
+    ],
+    "nameJp": "Special Color",
+    "nameEn": "Special Color"
+  },
+  {
+    "stems": [
+      "PL!SP-bp4-026"
+    ],
+    "nameJp": "Wish Song",
+    "nameEn": "Wish Song"
+  },
+  {
+    "stems": [
+      "PL!SP-bp4-027"
+    ],
+    "nameJp": "Chance Day, Chance Way!",
+    "nameEn": "Chance Day, Chance Way!"
+  },
+  {
+    "stems": [
+      "PL!SP-bp4-028"
+    ],
+    "nameJp": "DAISUKI FULL POWER",
+    "nameEn": "DAISUKI FULL POWER"
+  },
+  {
+    "stems": [
+      "PL!SP-bp4-030"
+    ],
+    "nameJp": "Second Sparkle",
+    "nameEn": "Second Sparkle"
+  },
+  {
+    "stems": [
+      "PL!-pb1-028"
+    ],
+    "nameJp": "WAO-WAO Powerful day!",
+    "nameEn": "WAO-WAO Powerful day!"
+  },
+  {
+    "stems": [
+      "PL!-pb1-030"
+    ],
+    "nameJp": "Cutie Panther",
+    "nameEn": "Cutie Panther"
+  },
+  {
+    "stems": [
+      "PL!-pb1-032"
+    ],
+    "nameJp": "SENTIMENTAL StepS",
+    "nameEn": "SENTIMENTAL StepS"
+  },
+  {
+    "stems": [
+      "PL!-pb1-033"
+    ],
+    "nameJp": "KiRa-KiRa Sensation!",
+    "nameEn": "KiRa-KiRa Sensation!"
+  },
+  {
+    "stems": [
+      "PL!-bp3-026"
+    ],
+    "nameJp": "Oh,Love&Peace!",
+    "nameEn": "Oh,Love&Peace!"
+  },
+  {
+    "stems": [
+      "PL!S-bp3-019"
+    ],
+    "nameJp": "MIRACLE WAVE",
+    "nameEn": "MIRACLE WAVE"
+  },
+  {
+    "stems": [
+      "PL!S-bp3-022"
+    ],
+    "nameJp": "Fantastic Departure!",
+    "nameEn": "Fantastic Departure!"
+  },
+  {
+    "stems": [
+      "PL!S-bp3-023"
+    ],
+    "nameJp": "KOKORO Magic “A to Z”",
+    "nameEn": "KOKORO Magic “A to Z”"
+  },
+  {
+    "stems": [
+      "PL!S-bp3-024"
+    ],
+    "nameJp": "Deep Resonance",
+    "nameEn": "Deep Resonance"
+  },
+  {
+    "stems": [
+      "PL!S-bp3-025"
+    ],
+    "nameJp": "SUKI for you, DREAM for you!",
+    "nameEn": "SUKI for you, DREAM for you!"
+  },
+  {
+    "stems": [
+      "PL!N-bp3-025"
+    ],
+    "nameJp": "Awakening Promise",
+    "nameEn": "Awakening Promise"
+  },
+  {
+    "stems": [
+      "PL!N-bp3-027"
+    ],
+    "nameJp": "La Bella Patria",
+    "nameEn": "La Bella Patria"
+  },
+  {
+    "stems": [
+      "PL!N-bp3-030"
+    ],
+    "nameJp": "Love U my friends",
+    "nameEn": "Love U my friends"
+  },
+  {
+    "stems": [
+      "PL!N-bp3-031"
+    ],
+    "nameJp": "MONSTER GIRLS",
+    "nameEn": "MONSTER GIRLS"
+  },
+  {
+    "stems": [
+      "PL!N-bp3-032"
+    ],
+    "nameJp": "THE SECRET NiGHT",
+    "nameEn": "THE SECRET NiGHT"
+  },
+  {
+    "stems": [
+      "PL!-sd1-019"
+    ],
+    "nameJp": "START:DASH!!",
+    "nameEn": "START:DASH!!"
+  },
+  {
+    "stems": [
+      "PL!S-pb1-021"
+    ],
+    "nameJp": "Strawberry Trapper",
+    "nameEn": "Strawberry Trapper"
+  },
+  {
+    "stems": [
+      "PL!S-pb1-023"
+    ],
+    "nameJp": "Next SPARKLING!!",
+    "nameEn": "Next SPARKLING!!"
+  },
+  {
+    "stems": [
+      "PL!HS-PR-010"
+    ],
+    "nameJp": "Reflection in the mirror",
+    "nameEn": "Reflection in the mirror"
+  },
+  {
+    "stems": [
+      "PL!HS-PR-011"
+    ],
+    "nameJp": "Sparkly Spot",
+    "nameEn": "Sparkly Spot"
+  },
+  {
+    "stems": [
+      "PL!HS-PR-028"
+    ],
+    "nameJp": "Echoes Beyond",
+    "nameEn": "Echoes Beyond"
+  },
+  {
+    "stems": [
+      "PL!SP-bp5-023"
+    ],
+    "nameJp": "Shooting Voice!!",
+    "nameEn": "Shooting Voice!!"
+  },
+  {
+    "stems": [
+      "PL!SP-bp5-024"
+    ],
+    "nameJp": "MIRACLE NEW STORY",
+    "nameEn": "MIRACLE NEW STORY"
+  },
+  {
+    "stems": [
+      "PL!SP-bp5-026"
+    ],
+    "nameJp": "Let's be ONE",
+    "nameEn": "Let's be ONE"
+  },
+  {
+    "stems": [
+      "PL!SP-bp5-027"
+    ],
+    "nameJp": "HOT PASSION!!",
+    "nameEn": "HOT PASSION!!"
+  },
+  {
+    "stems": [
+      "PL!HS-bp5-018"
+    ],
+    "nameJp": "AURORA FLOWER",
+    "nameEn": "AURORA FLOWER"
+  },
+  {
+    "stems": [
+      "PL!HS-bp5-022"
+    ],
+    "nameJp": "Retrofuture",
+    "nameEn": "Retrofuture"
+  },
+  {
+    "stems": [
+      "PL!-pb2-037"
+    ],
+    "nameJp": "Shangri-La Shower",
+    "nameEn": "Shangri-La Shower"
+  },
+  {
+    "stems": [
+      "PL!-pb2-040"
+    ],
+    "nameJp": "Love marginal",
+    "nameEn": "Love marginal"
+  },
+  {
+    "stems": [
+      "PL!-pb2-042"
+    ],
+    "nameJp": "PSYCHIC FIRE",
+    "nameEn": "PSYCHIC FIRE"
+  },
+  {
+    "stems": [
+      "PL!S-bp7-025"
+    ],
+    "nameJp": "Guilty Night, Guilty Kiss!",
+    "nameEn": "Guilty Night, Guilty Kiss!"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-028"
+    ],
+    "nameJp": "Cooking with Love",
+    "nameEn": "Cooking with Love"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-029"
+    ],
+    "nameJp": "Burn!!",
+    "nameEn": "Burn!!"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-030"
+    ],
+    "nameJp": "Cheer Mode",
+    "nameEn": "Cheer Mode"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-031"
+    ],
+    "nameJp": "Like a Treasure",
+    "nameEn": "Like a Treasure"
+  },
+  {
+    "stems": [
+      "PL!SP-bp7-025"
+    ],
+    "nameJp": "Memories",
+    "nameEn": "Memories"
+  },
+  {
+    "stems": [
+      "PL!SP-bp7-026"
+    ],
+    "nameJp": "Dears",
+    "nameEn": "Dears"
+  },
+  {
+    "stems": [
+      "PL!SP-bp7-027"
+    ],
+    "nameJp": "What a Wonderful Dream!!",
+    "nameEn": "What a Wonderful Dream!!"
+  },
+  {
+    "stems": [
+      "PL!N-sd2-026"
+    ],
+    "nameJp": "Fire Bird",
+    "nameEn": "Fire Bird"
   }
 ]

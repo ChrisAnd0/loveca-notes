@@ -778,5 +778,807 @@
     ],
     "textJp": "【ライブ開始時】『虹ヶ咲』のメンバーを3人までウェイトにしてもよい：これによりウェイトにしたメンバー1人につき、このカードのスコアを＋１する。",
     "textEn": "[Live Start]You may change up to 3 \"Nijigasaki\" members to Wait: This card gets +1 score for each member changed to Wait this way."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-000"
+    ],
+    "textJp": "【常時】このカードのプレイに際し、2人のメンバーとバトンタッチしてもよい。\n【登場】カードを2枚引き、手札を2枚控え室に置く。\n【ライブ開始時】このターン、このメンバーが『Aqours』のメンバー2人からバトンタッチして登場している場合、自分の控え室にある『Aqours』のライブカードを2枚まで好きな順番でデッキの上に置く。",
+    "textEn": "[Continuous]When playing this card, you may Baton Pass with 2 members.\n[Entry]Draw 2 cards, then put 2 cards from your hand into your Waiting Room.\n[Live Start]If this member entered this turn by a Baton Pass from 2 \"Aqours\" members, put up to 2 \"Aqours\" live cards from your Waiting Room on top of your deck in any order.",
+    "note": "プレイ appears as its own word here (\"when playing this card\"). I also use \"play\" for 登場させる, so the two now share a verb."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-001"
+    ],
+    "textJp": "【自動】『Aqours』のライブカードが自分のライブカード置き場から控え室に置かれるたび、そのライブカードをこのメンバーの下に置いてもよい。\n【ライブ開始時】このメンバーの下に置かれているすべての『Aqours』のライブカードを好きな順番でデッキの上に置く。ライブ終了時まで、これによりデッキに置かれたカード1枚につき、[ブレード]を得る。",
+    "textEn": "[Auto]Each time an \"Aqours\" live card is put from your Live Card Storage into your Waiting Room, you may put that live card under this member.\n[Live Start]Put all \"Aqours\" live cards under this member on top of your deck in any order. Until the end of the live, this member gains [Blade] for each card put on your deck this way."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-002"
+    ],
+    "textJp": "【起動】[ターン1回]控え室にある『Aqours』のライブカードを2枚まで好きな順番でデッキの下に置く：これによりデッキに置かれたカード1枚につき、エネルギーを1枚アクティブにする。",
+    "textEn": "[Activate][1/Turn]Put up to 2 \"Aqours\" live cards from your Waiting Room on the bottom of your deck in any order: For each card put on your deck this way, change 1 of your energy to Active."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-003"
+    ],
+    "textJp": "【ライブ開始時】『Aqours』のメンバーの名前を1つ選ぶ。その後、自分のデッキの一番下のカードを控え室に置く。これにより選んだ名前を持つメンバーカードが控え室に置かれた場合、そのカードを手札に加え、ライブ終了時まで、[ブレード][ブレード][ブレード]を得る。",
+    "textEn": "[Live Start]Choose 1 \"Aqours\" member name. Then, put the bottom card of your deck into your Waiting Room. If a member card with the chosen name was put into your Waiting Room this way, add that card to your hand, and until the end of the live, this member gains [Blade][Blade][Blade]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-004"
+    ],
+    "textJp": "【ライブ成功時】自分のステージにいる『Aqours』のメンバー1人を選ぶ。そのメンバーが持つハートの中で、最も数が多い色1つの数と等しい枚数だけ、自分のデッキの上からカードを見る。その中からカードを1枚手札に加える。残りを控え室に置く。",
+    "textEn": "[Live Success]Choose 1 \"Aqours\" member on your stage. Look at as many cards from the top of your deck as that member has hearts of its most common color. Add 1 card from among them to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-005"
+    ],
+    "textJp": "【自動】[ターン1回]自分がエールしたとき、エールにより公開された自分のカードの中に『Aqours』のライブカードがある場合、追加で2枚エールを行う。\n【ライブ成功時】エールにより公開された自分のカードが10枚以上ある場合、カードを1枚引く。",
+    "textEn": "[Auto][1/Turn]When you Cheer, if there is an \"Aqours\" live card among your cards revealed by the Cheer, Cheer 2 additional cards.\n[Live Success]If there are 10 or more of your cards revealed by your Cheer, draw 1 card.",
+    "note": "追加で2枚エールを行う → \"Cheer 2 additional cards\" (Cheer as a verb taking a card count)."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-006"
+    ],
+    "textJp": "【登場】相手の手札の枚数が6枚以上ある場合、相手は手札を2枚好きな順番でデッキの上か下に置く。(上と下に分けて置くことはできない。)",
+    "textEn": "[Entry]If your opponent has 6 or more cards in hand, your opponent puts 2 cards from their hand on the top or bottom of their deck in any order. (They can't split them between the top and bottom.)"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-007"
+    ],
+    "textJp": "【ライブ成功時】エールにより公開された自分のカードがすべて『Aqours』の場合、それらの中からコスト2以下のメンバーカード1枚を、メンバーのいないエリアに登場させてもよい。",
+    "textEn": "[Live Success]If all of your cards revealed by your Cheer are \"Aqours\", you may play 1 member card with a cost of 2 or less from among them into an area with no member."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-008"
+    ],
+    "textJp": "【登場】自分の成功ライブカード置き場にあるカードの枚数が相手より少ないか、自分の手札の枚数が相手より少ない場合、ライブ終了時まで、[heart02][heart02]を得る。",
+    "textEn": "[Entry]If you have fewer cards in your Success Live Card Storage than your opponent, or fewer cards in your hand than your opponent, until the end of the live, this member gains [Red Heart][Red Heart]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-009"
+    ],
+    "textJp": "【登場】相手はカードを2枚引く。",
+    "textEn": "[Entry]Your opponent draws 2 cards."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-010"
+    ],
+    "textJp": "【登場】相手はカードを1枚引く。\n【ライブ成功時】自分のステージにいるほかの『CYaRon！』のメンバー1人につき、カードを1枚引く。その後、手札を1枚控え室に置く。",
+    "textEn": "[Entry]Your opponent draws 1 card.\n[Live Success]Draw 1 card for each other \"CYaRon!\" member on your stage. Then, put 1 card from your hand into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-011"
+    ],
+    "textJp": "【常時】【センター】自分のライブカード置き場にあるカードがすべて『Guilty Kiss』であるかぎり、自分のステージの右サイドエリアと左サイドエリアにいるウェイト状態の『Aqours』のメンバーが持つ[ブレード]の合計に等しい数の[ブレード]を得る。\n【登場】相手のステージにいる、このメンバーより少ない数の[ブレード]を持つメンバー1人をウェイトにする。",
+    "textEn": "[Continuous][Center]As long as all cards in your Live Card Storage are \"Guilty Kiss\", this member gains as many [Blade] as the total [Blade] of the \"Aqours\" members in Wait in your Right Side Area and Left Side Area.\n[Entry]Change 1 member on your opponent's stage with fewer [Blade] than this member to Wait."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-012"
+    ],
+    "textJp": "【登場】自分の控え室からコスト2以下のメンバーカードを1枚手札に加える。\n【ライブ成功時】自分のステージに名前の異なる『AZALEA』のメンバーが3人いる場合、自分のエネルギーデッキから、エネルギーカードを1枚ウェイト状態で置く。",
+    "textEn": "[Entry]Add 1 member card with a cost of 2 or less from your Waiting Room to your hand.\n[Live Success]If there are 3 \"AZALEA\" members with different names on your stage, put 1 energy card from your Energy Deck into your Energy Storage in Wait."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-013"
+    ],
+    "textJp": "【常時】自分のステージにいる『AZALEA』のメンバーが持つハートに、[heart04]が合計5つ以上あるかぎり、手札にあるこのメンバーカードのコストは3減る。\n【登場】自分のステージにいる『AZALEA』のメンバーが持つハートに、[heart04]が合計10以上ある場合、自分の控え室から『AZALEA』のライブカードを1枚手札に加える。",
+    "textEn": "[Continuous]As long as the \"AZALEA\" members on your stage have 5 or more [Green Heart] in total, this member card costs 3 less while in your hand.\n[Entry]If the \"AZALEA\" members on your stage have 10 or more [Green Heart] in total, add 1 \"AZALEA\" live card from your Waiting Room to your hand."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-014"
+    ],
+    "textJp": "【登場】自分のステージにほかの『CYaRon！』のメンバーがいる場合、自分と相手はそれぞれ、自身のエネルギーデッキから、エネルギーカードを1枚ウェイト状態で置く。",
+    "textEn": "[Entry]If there is another \"CYaRon!\" member on your stage, you and your opponent each put 1 energy card from your own Energy Deck into your Energy Storage in Wait."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-015"
+    ],
+    "textJp": "【登場】自分のステージにいるほかの『Guilty Kiss』のメンバー1人につき、自分のデッキの上からカードを2枚見る。その中から1枚を手札に加える。残りを控え室に置く。",
+    "textEn": "[Entry]Look at the top 2 cards of your deck for each other \"Guilty Kiss\" member on your stage. Add 1 of them to your hand. Put the rest into your Waiting Room.",
+    "note": "I read this as looking at 2 × (other Guilty Kiss members) cards at once and keeping 1 in total, not 1 per member. Worth checking against a ruling."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-016"
+    ],
+    "textJp": "【登場】自分のステージにいる『AZALEA』のメンバーが持つハートに、[heart04]が合計5つ以上ある場合、自分のエネルギーデッキから、エネルギーカードを1枚ウェイト状態で置く。",
+    "textEn": "[Entry]If the \"AZALEA\" members on your stage have 5 or more [Green Heart] in total, put 1 energy card from your Energy Deck into your Energy Storage in Wait."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-017"
+    ],
+    "textJp": "【登場】自分のステージにほかの『Guilty Kiss』のメンバーがいる場合、以下から1つを選ぶ。\n・カードを1枚引く。\n・ライブ終了時まで、[heart05]と、「【自動】相手のパフォーマンスフェイズ終了時、相手は余剰ハートをすべて失う。」を得る。",
+    "textEn": "[Entry]If there is another \"Guilty Kiss\" member on your stage, choose 1 of the following.\n• Draw 1 card.\n• Until the end of the live, this member gains [Blue Heart] and \"[Auto]At the end of your opponent's Performance Phase, your opponent loses all excess hearts.\"",
+    "note": "New terms: パフォーマンスフェイズ → Performance Phase, 余剰ハート → excess hearts. The ・ bullets became •."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-018"
+    ],
+    "textJp": "【登場】自分の控え室から『CYaRon！』のライブカードを2枚まで手札に加える。その後、相手は自身の控え室からライブカードを2枚まで手札に加える。",
+    "textEn": "[Entry]Add up to 2 \"CYaRon!\" live cards from your Waiting Room to your hand. Then, your opponent adds up to 2 live cards from their Waiting Room to their hand."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-019"
+    ],
+    "textJp": "【登場】相手はカードを2枚引く。その後、ライブ終了時まで、[heart02][heart02][heart02]を得る。",
+    "textEn": "[Entry]Your opponent draws 2 cards. Then, until the end of the live, this member gains [Red Heart][Red Heart][Red Heart]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-020"
+    ],
+    "textJp": "【登場】自分のデッキの上からカードを4枚控え室に置く。それらがすべて同じユニット名を持つカードの場合、[heart02]か[heart04]か[heart05]のうち、1つを選ぶ。ライブ終了時まで、選んだハートを1つ得る。",
+    "textEn": "[Entry]Put the top 4 cards of your deck into your Waiting Room. If they all have the same unit name, choose 1 of [Red Heart], [Green Heart] or [Blue Heart]. Until the end of the live, this member gains 1 of the chosen heart.",
+    "note": "ユニット名 → \"unit name\"."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-021"
+    ],
+    "textJp": "【常時】自分のステージにいる『AZALEA』のメンバーが持つハートに、[heart04]が合計10以上あるかぎり、[ブレード][ブレード]を得る。\n【起動】[ターン1回]手札を1枚控え室に置く：ライブ終了時まで、このメンバーが元々持つハートはすべて[heart04]になる。",
+    "textEn": "[Continuous]As long as the \"AZALEA\" members on your stage have 10 or more [Green Heart] in total, this member gains [Blade][Blade].\n[Activate][1/Turn]Put 1 card from your hand into your Waiting Room: Until the end of the live, all of this member's original hearts become [Green Heart]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-023"
+    ],
+    "textJp": "【ライブ開始時】自分のライブカード置き場に『CYaRon！』のカードがある場合、ライブ終了時まで、[ブレード][ブレード][ブレード]を得る。",
+    "textEn": "[Live Start]If there is a \"CYaRon!\" card in your Live Card Storage, until the end of the live, this member gains [Blade][Blade][Blade]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-024"
+    ],
+    "textJp": "【登場】手札を1枚控え室に置いてもよい：自分のデッキの上からカードを4枚見る。その中から『Guilty Kiss』のカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 card from your hand into your Waiting Room: Look at the top 4 cards of your deck. You may reveal 1 \"Guilty Kiss\" card from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-025"
+    ],
+    "textJp": "【登場】手札を1枚控え室に置いてもよい：自分のデッキの上からカードを5枚見る。その中から『AZALEA』のカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 card from your hand into your Waiting Room: Look at the top 5 cards of your deck. You may reveal 1 \"AZALEA\" card from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-026"
+    ],
+    "textJp": "【登場】控え室から名前の異なる『Guilty Kiss』のメンバーカード3枚を好きな順番でデッキの下に置いてもよい：相手のステージにいる元々持つ[ブレード]の数が2つ以下のメンバー1人をウェイトにする。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Entry]You may put 3 \"Guilty Kiss\" member cards with different names from your Waiting Room on the bottom of your deck in any order: Change 1 member on your opponent's stage with 2 or fewer original [Blade] to Wait. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!S-pb2-027"
+    ],
+    "textJp": "【登場】手札を1枚控え室に置いてもよい：自分のデッキの上からカードを3枚見る。その中から『CYaRon！』のカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 card from your hand into your Waiting Room: Look at the top 3 cards of your deck. You may reveal 1 \"CYaRon!\" card from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-030"
+    ],
+    "textJp": "【起動】[ターン1回][E]：ライブ終了時まで、[heart04][heart04]を得る。",
+    "textEn": "[Activate][1/Turn]Pay [E]: Until the end of the live, this member gains [Green Heart][Green Heart]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-031"
+    ],
+    "textJp": "【登場】手札を1枚控え室に置いてもよい：自分のデッキの上からカードを5枚見る。その中から必要ハートに[heart04]を含むライブカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 card from your hand into your Waiting Room: Look at the top 5 cards of your deck. You may reveal 1 live card whose required hearts include [Green Heart] from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-032"
+    ],
+    "textJp": "【登場】手札を1枚控え室に置いてもよい：自分のデッキの上からカードを5枚見る。その中からブレードハートを持たない『Aqours』のメンバーカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 card from your hand into your Waiting Room: Look at the top 5 cards of your deck. You may reveal 1 \"Aqours\" member card with no Bladeheart from among them and add it to your hand. Put the rest into your Waiting Room.",
+    "note": "ブレードハート is written out in the JP (not an icon), so \"Bladeheart\" here is plain text."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-033"
+    ],
+    "textJp": "【自動】[ターン1回]自分がエールしたとき、エールにより公開された自分のカードの中にライブカードがある場合、ライブ終了時まで、[heart05][heart05]を得る。",
+    "textEn": "[Auto][1/Turn]When you Cheer, if there is a live card among your cards revealed by the Cheer, until the end of the live, this member gains [Blue Heart][Blue Heart]."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-036"
+    ],
+    "textJp": "【ライブ成功時】カードを1枚引き、手札を1枚デッキの一番下に置く。",
+    "textEn": "[Live Success]Draw 1 card, then put 1 card from your hand on the bottom of your deck."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-037"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいるコスト4以下のメンバーをすべてアクティブにする。",
+    "textEn": "[Live Start]Change all members with a cost of 4 or less on your stage to Active."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-038"
+    ],
+    "textJp": "【ライブ成功時】エールにより公開された自分のカードの中に、『Aqours』のライブカードがある場合、カードを1枚引く。ブレードハートを持たない『Aqours』のメンバーカードが2枚以上ある場合、このカードのスコアを＋１する。",
+    "textEn": "[Live Success]If there is an \"Aqours\" live card among your cards revealed by your Cheer, draw 1 card. If there are 2 or more \"Aqours\" member cards with no Bladeheart among them, this card gets +1 score."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-039"
+    ],
+    "textJp": "【ライブ成功時】自分のステージに同じユニット名を持つ『Aqours』のメンバーが3人いる場合、カードを1枚引く。それらのメンバーの名前がそれぞれ異なる場合、さらに自分の控え室から『Aqours』のカードを1枚手札に加える。",
+    "textEn": "[Live Success]If there are 3 \"Aqours\" members with the same unit name on your stage, draw 1 card. If those members all have different names, also add 1 \"Aqours\" card from your Waiting Room to your hand."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-040"
+    ],
+    "textJp": "【ライブ開始時】自分のステージに『CYaRon！』のメンバーが2人以上いる場合、自分と相手の手札の枚数の合計が12枚以上あるなら、このカードのスコアを＋１して必要ハートを[heart02]増やし、自分と相手のエネルギーの合計が15枚以上あるなら、このカードのスコアを＋１して必要ハートを[heart02]増やす。",
+    "textEn": "[Live Start]If there are 2 or more \"CYaRon!\" members on your stage: if you and your opponent have 12 or more cards in hand in total, this card gets +1 score and its required hearts increase by [Red Heart]; and if you and your opponent have 15 or more energy in total, this card gets +1 score and its required hearts increase by [Red Heart].",
+    "note": "Long nested condition: I kept the JP's structure (one outer condition, two independent inner ones) using a colon and a semicolon."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-041"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいるメンバーが、『AZALEA』のみの場合、自分の控え室からコスト20以下の『AZALEA』のメンバーカードを1枚デッキの一番下に置いてもよい。そうしたとき、これによりデッキに置かれたメンバーカードが持つ[heart04]1つにつき、このカードの必要ハートを[heart04]減らす。",
+    "textEn": "[Live Start]If all members on your stage are \"AZALEA\", you may put 1 \"AZALEA\" member card with a cost of 20 or less from your Waiting Room on the bottom of your deck. When you do, reduce this card's required hearts by [Green Heart] for each [Green Heart] the member card put on your deck this way has."
+  },
+  {
+    "stems": [
+      "PL!S-pb2-042"
+    ],
+    "textJp": "【ライブ開始時】名前の異なる『Guilty Kiss』のメンバー2人をウェイトにしてもよい：このカードのスコアを＋１する。その後、自分のステージにいる『Guilty Kiss』のメンバー1人が持つ【登場】能力1つを発動させてもよい。（【登場】能力がコストを持つ場合、支払って発動させる。）",
+    "textEn": "[Live Start]You may change 2 \"Guilty Kiss\" members with different names to Wait: This card gets +1 score. Then, you may use 1 [Entry] ability of 1 \"Guilty Kiss\" member on your stage. (If the [Entry] ability has a cost, pay it to use it.)",
+    "note": "発動させる → \"use\" (an ability), to keep \"activate\" from clashing with the [Activate] badge."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-009"
+    ],
+    "textJp": "【登場】自分の控え室からコスト9以下のメンバーカード1枚をデッキの一番上に置いてもよい。",
+    "textEn": "[Entry]You may put 1 member card with a cost of 9 or less from your Waiting Room on top of your deck."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-013"
+    ],
+    "textJp": "【ライブ開始時】自分のライブカード置き場に『DOLLCHESTRA』のカードがある場合、ライブ終了時まで、[ブレード][ブレード][ブレード]を得る。",
+    "textEn": "[Live Start]If there is a \"DOLLCHESTRA\" card in your Live Card Storage, until the end of the live, this member gains [Blade][Blade][Blade]."
+  },
+  {
+    "stems": [
+      "PL!-bp8-001"
+    ],
+    "textJp": "【常時】自分の成功ライブカード置き場にあるカードのスコアの合計が６以上であるかぎり、自分のライブカード置き場にあるすべての元々のスコアが４以下の『μ's』のライブカードの必要ハートを[heart0]減らす。",
+    "textEn": "[Continuous]As long as the cards in your Success Live Card Storage have a total score of 6 or more, reduce the required hearts of every \"μ's\" live card with an original score of 4 or less in your Live Card Storage by [Colorless Heart]."
+  },
+  {
+    "stems": [
+      "PL!-bp8-002"
+    ],
+    "textJp": "【自動】このメンバーがステージから控え室に置かれたとき、このカードをデッキの一番下に置いてもよい。そうしたとき、相手のステージにいる元々持つハートの数が4つ以下のメンバー1人をウェイトにする。",
+    "textEn": "[Auto]When this member is put from the stage into your Waiting Room, you may put this card on the bottom of your deck. When you do, change 1 member on your opponent's stage with 4 or fewer original hearts to Wait."
+  },
+  {
+    "stems": [
+      "PL!-bp8-003"
+    ],
+    "textJp": "【常時】自分のステージにいる『μ's』のメンバーは、「【常時】ウェイト状態のこのメンバーが『μ's』のメンバーとバトンタッチするときに減る値は、このメンバーのコストに1足した値に等しくなる。」を得る。\n【起動】[ターン1回]このメンバーをウェイトにし、手札を1枚控え室に置く：自分のデッキの上からカードを2枚見る。その中から1枚を手札に加え、残りを控え室に置く。",
+    "textEn": "[Continuous]\"μ's\" members on your stage gain \"[Continuous]When a \"μ's\" member Baton Passes with this member while it's in Wait, the cost reduction equals this member's cost plus 1.\"\n[Activate][1/Turn]Change this member to Wait and put 1 card from your hand into your Waiting Room: Look at the top 2 cards of your deck. Add 1 of them to your hand, and put the rest into your Waiting Room.",
+    "note": "Quotes inside a quoted granted ability: I kept double quotes for \"μ's\" inside it. 減る値 → \"the cost reduction\" (what a Baton Pass takes off the incoming member's cost)."
+  },
+  {
+    "stems": [
+      "PL!-bp8-006"
+    ],
+    "textJp": "【起動】[E][E]このカードを控え室からデッキの一番下に置く：自分の控え室から『μ's』のライブカードを1枚手札に加える。この能力は、このカードが控え室にある場合のみ起動できる。",
+    "textEn": "[Activate]Pay [E][E] and put this card from your Waiting Room on the bottom of your deck: Add 1 \"μ's\" live card from your Waiting Room to your hand. This ability can only be activated while this card is in your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!-bp8-004"
+    ],
+    "textJp": "【起動】[ターン1回]控え室にあるブレードハートを持たない『μ's』のメンバーカード2枚を好きな順番でデッキの下に置く：ライブ終了時まで、このメンバーのコストを＋２する。",
+    "textEn": "[Activate][1/Turn]Put 2 \"μ's\" member cards with no Bladeheart from your Waiting Room on the bottom of your deck in any order: Until the end of the live, this member's cost gets +2."
+  },
+  {
+    "stems": [
+      "PL!-bp8-005"
+    ],
+    "textJp": "【自動】このメンバーがステージから控え室に置かれたとき、このカードをデッキの一番下に置いてもよい。そうしたとき、自分の控え室から必要ハートに[heart03]を含むライブカードを1枚手札に加え、手札を1枚控え室に置く。\n【ライブ開始時】ライブ終了時まで、エールによって公開される自分のカードが持つ[桃ブレードハート]、[赤ブレードハート]、[緑ブレードハート]、[青ブレードハート]、[紫ブレードハート]、[ALLブレード]は、すべて[黄ブレードハート]になる。",
+    "textEn": "[Auto]When this member is put from the stage into your Waiting Room, you may put this card on the bottom of your deck. When you do, add 1 live card whose required hearts include [Yellow Heart] from your Waiting Room to your hand, then put 1 card from your hand into your Waiting Room.\n[Live Start]Until the end of the live, every [Pink Bladeheart], [Red Bladeheart], [Green Bladeheart], [Blue Bladeheart], [Purple Bladeheart] and [ALL Bladeheart] on your cards revealed by Cheer becomes [Yellow Bladeheart]."
+  },
+  {
+    "stems": [
+      "PL!-bp8-007"
+    ],
+    "textJp": "【登場】自分のデッキの上からカードを4枚控え室に置く。それらの中に『μ's』のライブカードがある場合、ライブ終了時まで、[ブレード]を得る。",
+    "textEn": "[Entry]Put the top 4 cards of your deck into your Waiting Room. If there is a \"μ's\" live card among them, until the end of the live, this member gains [Blade]."
+  },
+  {
+    "stems": [
+      "PL!-bp8-008"
+    ],
+    "textJp": "【ライブ成功時】手札を1枚控え室に置いてもよい：エールにより公開された自分のカードの中から『μ's』のカードを1枚手札に加える。",
+    "textEn": "[Live Success]You may put 1 card from your hand into your Waiting Room: Add 1 \"μ's\" card from among your cards revealed by your Cheer to your hand."
+  },
+  {
+    "stems": [
+      "PL!-bp8-009"
+    ],
+    "textJp": "【常時】このメンバーの下に置かれているコストの異なるメンバーカード1枚につき、このメンバーのコストを＋２し、[heart01][ブレード]を得る。\n【起動】[ターン2回][E][E]：自分の手札からメンバーカード1枚をこのメンバーの下に置く。",
+    "textEn": "[Continuous]For each member card with a different cost under this member, this member's cost gets +2 and it gains [Pink Heart][Blade].\n[Activate][2/Turn]Pay [E][E]: Put 1 member card from your hand under this member.",
+    "note": "コストの異なるメンバーカード: I read it as counting distinct costs among the cards underneath (two cost-4 cards count once)."
+  },
+  {
+    "stems": [
+      "PL!-bp8-010"
+    ],
+    "textJp": "【起動】[ターン1回]このメンバーをウェイトにする：自分の控え室にあるカードを2枚まで好きな順番でデッキの下に置く。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Activate][1/Turn]Change this member to Wait: Put up to 2 cards from your Waiting Room on the bottom of your deck in any order. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!-bp8-011"
+    ],
+    "textJp": "【ライブ開始時】自分の成功ライブカード置き場にあるカードのスコアの合計が６以上の場合、相手のステージにいる元々持つ[ブレード]の数が3つ以下のメンバー1人をウェイトにする。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Live Start]If the cards in your Success Live Card Storage have a total score of 6 or more, change 1 member on your opponent's stage with 3 or fewer original [Blade] to Wait. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!-bp8-012"
+    ],
+    "textJp": "【起動】[ターン1回]このメンバーをウェイトにし、手札を2枚控え室に置く：自分の控え室から『μ's』のライブカードを1枚手札に加える。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Activate][1/Turn]Change this member to Wait and put 2 cards from your hand into your Waiting Room: Add 1 \"μ's\" live card from your Waiting Room to your hand. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!-bp8-013"
+    ],
+    "textJp": "【常時】自分のカードの効果によって成功ライブカード置き場にあるライブカードのスコアの合計を参照するとき、自分の成功ライブカード置き場にカードがあるかぎり、その合計の値を＋２する。",
+    "textEn": "[Continuous]When an effect of your card refers to the total score of the live cards in your Success Live Card Storage, as long as there is a card in your Success Live Card Storage, that total gets +2.",
+    "note": "参照する → \"refers to\"."
+  },
+  {
+    "stems": [
+      "PL!-bp8-014"
+    ],
+    "textJp": "【登場】控え室にあるブレードハートを持たない『μ's』のメンバーカード2枚を好きな順番でデッキの下に置いてもよい：カードを1枚引く。",
+    "textEn": "[Entry]You may put 2 \"μ's\" member cards with no Bladeheart from your Waiting Room on the bottom of your deck in any order: Draw 1 card."
+  },
+  {
+    "stems": [
+      "PL!-bp8-017"
+    ],
+    "textJp": "【登場】手札のブレードハートを持たないメンバーカードを1枚公開してもよい：これにより公開したカードを自分のデッキの一番下に置く。その後、自分のデッキの上からカードを5枚見る。その中から『μ's』のカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may reveal 1 member card with no Bladeheart from your hand: Put the card revealed this way on the bottom of your deck. Then, look at the top 5 cards of your deck. You may reveal 1 \"μ's\" card from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!-bp8-019"
+    ],
+    "textJp": "【ライブ開始時】このターン、自分のライブカード置き場に置かれたカードの枚数が1枚以下の場合、このカードのスコアを＋２する。",
+    "textEn": "[Live Start]If 1 or fewer cards were put into your Live Card Storage this turn, this card gets +2 score."
+  },
+  {
+    "stems": [
+      "PL!-bp8-020"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいるウェイト状態の「南 ことり」1人をアクティブにする。そうしたとき、相手のステージにいるコスト4以下のメンバー1人をウェイトにする。",
+    "textEn": "[Live Start]Change 1 \"Kotori Minami\" in Wait on your stage to Active. When you do, change 1 member with a cost of 4 or less on your opponent's stage to Wait."
+  },
+  {
+    "stems": [
+      "PL!-bp8-021"
+    ],
+    "textJp": "【自動】このカードが成功ライブカード置き場に置かれたとき、自分の成功ライブカード置き場にあるカードが1枚以下の場合、自分のデッキの上からカードを4枚見る。その中から『μ's』のメンバーカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Auto]When this card is put into your Success Live Card Storage, if there is 1 or fewer cards in your Success Live Card Storage, look at the top 4 cards of your deck. You may reveal 1 \"μ's\" member card from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!-bp8-022"
+    ],
+    "textJp": "【ライブ成功時】エールにより公開された自分のカードの中に[黄ブレードハート]を持つカードが5枚以上ある場合、このカードのスコアを＋１する。",
+    "textEn": "[Live Success]If there are 5 or more cards with [Yellow Bladeheart] among your cards revealed by your Cheer, this card gets +1 score."
+  },
+  {
+    "stems": [
+      "PL!-bp8-023"
+    ],
+    "textJp": "【ライブ開始時】ライブ終了時まで、エールによって公開される自分のコスト4以下のブレードハートを持たないメンバーカードは[橙ブレードハート]を持つ。\n【ライブ成功時】エールにより公開された自分のカードの中に[橙ブレードハート]を持つカードが6枚以上ある場合、このカードのスコアを＋２する。",
+    "textEn": "[Live Start]Until the end of the live, your member cards with a cost of 4 or less and no Bladeheart that are revealed by Cheer have [Orange Bladeheart].\n[Live Success]If there are 6 or more cards with [Orange Bladeheart] among your cards revealed by your Cheer, this card gets +2 score."
+  },
+  {
+    "stems": [
+      "PL!-bp8-024"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいる『μ's』のメンバー1人を選ぶ。ライブ終了時まで、そのメンバーは、相手のステージにいるそのメンバーと名前の異なるメンバー1人につき、[ブレード]を得る。",
+    "textEn": "[Live Start]Choose 1 \"μ's\" member on your stage. Until the end of the live, that member gains [Blade] for each member on your opponent's stage with a different name from it."
+  },
+  {
+    "stems": [
+      "PL!-bp8-025"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいる「矢澤にこ」1人を選ぶ。自分と相手のステージの中で、そのメンバーが、ほかのすべてのメンバーより多くのハートを持つ場合、このカードのスコアを＋１する。その後、多くの[ブレード]を持つ場合、コストが高い場合についても同じことを行う。",
+    "textEn": "[Live Start]Choose 1 \"Nico Yazawa\" on your stage. If that member has more hearts than every other member on your and your opponent's stages, this card gets +1 score. Then, do the same for having more [Blade], and for having a higher cost."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-001"
+    ],
+    "textJp": "【登場】このメンバーと自分のステージにいるほかの『虹ヶ咲』のメンバー1人の下に、自分のエネルギー置き場にあるエネルギーをそれぞれ1枚まで置く。\n【ライブ成功時】自分のステージにいるメンバー1人の下にあるエネルギーカード1枚を、自分のエネルギー置き場にウェイト状態で置いてもよい。そうしたとき、カードを1枚引き、手札を1枚控え室に置く。",
+    "textEn": "[Entry]Put up to 1 energy from your Energy Storage under each of this member and 1 other \"Nijigasaki\" member on your stage.\n[Live Success]You may put 1 energy card from under 1 member on your stage into your Energy Storage in Wait. When you do, draw 1 card, then put 1 card from your hand into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-002"
+    ],
+    "textJp": "【起動】[E]このカードを控え室からデッキの一番下に置く：ライブ終了時まで、自分のステージにいる『虹ヶ咲』のメンバー1人は、[heart03]を得る。この能力は、このカードが控え室にある場合のみ起動できる。",
+    "textEn": "[Activate]Pay [E] and put this card from your Waiting Room on the bottom of your deck: Until the end of the live, 1 \"Nijigasaki\" member on your stage gains [Yellow Heart]. This ability can only be activated while this card is in your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-003"
+    ],
+    "textJp": "【ライブ成功時】自分のデッキの上からカードを5枚見る。その中からブレードハートを持たない『虹ヶ咲』のメンバーカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Live Success]Look at the top 5 cards of your deck. You may reveal 1 \"Nijigasaki\" member card with no Bladeheart from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-004"
+    ],
+    "textJp": "【起動】[E][E]このカードを手札から控え室に置く：自分の控え室からブレードハートを持つメンバーカードを1枚手札に加える。この能力は、このカードが手札にある場合のみ起動できる。\n【ライブ開始時】手札の『虹ヶ咲』のメンバーカード1枚を公開してもよい：これにより公開したカードをデッキの一番上に置く。その後、好きなハートの色を1つ指定する。ライブ終了時まで、そのハートを1つ得る。",
+    "textEn": "[Activate]Pay [E][E] and put this card from your hand into your Waiting Room: Add 1 member card with a Bladeheart from your Waiting Room to your hand. This ability can only be activated while this card is in your hand.\n[Live Start]You may reveal 1 \"Nijigasaki\" member card from your hand: Put the card revealed this way on top of your deck. Then, name 1 heart color. Until the end of the live, this member gains 1 heart of that color."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-005"
+    ],
+    "textJp": "【常時】手札にあるこのメンバーカードのコストは、自分のエネルギーデッキのカード1枚につき、1増える。\n【常時】自分のステージにいるすべての『虹ヶ咲』のメンバーと相手のステージにいるすべてのメンバーは[heart02]を得る。\n【起動】[E][ターン1回]エネルギー置き場にあるエネルギー1枚をこのメンバーの下に置く：自分の控え室から『虹ヶ咲』のメンバーカード1枚を手札に加える。",
+    "textEn": "[Continuous]This member card costs 1 more while in your hand for each card in your Energy Deck.\n[Continuous]All \"Nijigasaki\" members on your stage and all members on your opponent's stage gain [Red Heart].\n[Activate][1/Turn]Pay [E] and put 1 energy from your Energy Storage under this member: Add 1 \"Nijigasaki\" member card from your Waiting Room to your hand.",
+    "note": "The JP prints [E] before [ターン1回] here (unusual). I put the badge first and the [E] in the cost, as on other cards."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-006"
+    ],
+    "textJp": "【登場】手札を1枚控え室に置いてもよい：自分のデッキの上からカードを5枚見る。その中から『虹ヶ咲』のメンバーカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 card from your hand into your Waiting Room: Look at the top 5 cards of your deck. You may reveal 1 \"Nijigasaki\" member card from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-007"
+    ],
+    "textJp": "【ライブ開始時】[heart01]か[heart02]か[heart03]のうち、1つを選ぶ。ライブ終了時まで、自分のステージにいるエネルギーカードが下にある『虹ヶ咲』のメンバー1人につき、選んだハートを1つ得る。",
+    "textEn": "[Live Start]Choose 1 of [Pink Heart], [Red Heart] or [Yellow Heart]. Until the end of the live, this member gains 1 of the chosen heart for each \"Nijigasaki\" member on your stage with an energy card under it."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-008"
+    ],
+    "textJp": "【起動】このカードを手札から公開する：このカードをデッキの一番下に置く。その後、自分のステージに『虹ヶ咲』のメンバーがいる場合、相手のステージにいるコスト2以下のメンバー1人をウェイトにする。この能力は、このカードが手札にある場合のみ起動できる。",
+    "textEn": "[Activate]Reveal this card from your hand: Put this card on the bottom of your deck. Then, if there is a \"Nijigasaki\" member on your stage, change 1 member with a cost of 2 or less on your opponent's stage to Wait. This ability can only be activated while this card is in your hand."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-009"
+    ],
+    "textJp": "【起動】[ターン1回]手札を1枚デッキの一番下に置く：カードを2枚引く。\n【ライブ開始時】デッキの一番下のカードを控え室に置いてもよい：これにより控え室に置いたカードがライブカードの場合、自分のライブカード置き場にあるスコア２以下の『虹ヶ咲』のライブカード1枚をデッキの一番上に置く。そうしたとき、自分の控え室からライブカード1枚を表向きでライブカード置き場に置く。",
+    "textEn": "[Activate][1/Turn]Put 1 card from your hand on the bottom of your deck: Draw 2 cards.\n[Live Start]You may put the bottom card of your deck into your Waiting Room: If the card put into your Waiting Room this way is a live card, put 1 \"Nijigasaki\" live card with a score of 2 or less from your Live Card Storage on top of your deck. When you do, put 1 live card from your Waiting Room face up into your Live Card Storage.",
+    "note": "表向き → \"face up\"."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-010"
+    ],
+    "textJp": "【ライブ成功時】エールにより公開された自分のカードの中にブレードハートを持たない『虹ヶ咲』のメンバーカードが3枚以上ある場合、ライブの合計スコアを＋１する。",
+    "textEn": "[Live Success]If there are 3 or more \"Nijigasaki\" member cards with no Bladeheart among your cards revealed by your Cheer, your live's total score gets +1."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-011"
+    ],
+    "textJp": "【自動】[ターン1回]自分のデッキがリフレッシュしたとき、カードを2枚引き、手札を1枚控え室に置く。\n【ライブ成功時】自分のデッキの上からカードを5枚控え室に置いてもよい。",
+    "textEn": "[Auto][1/Turn]When your deck refreshes, draw 2 cards, then put 1 card from your hand into your Waiting Room.\n[Live Success]You may put the top 5 cards of your deck into your Waiting Room.",
+    "note": "リフレッシュ → \"refresh\" (the deck refreshing when it runs out)."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-012"
+    ],
+    "textJp": "【ライブ成功時】カードを1枚引く。",
+    "textEn": "[Live Success]Draw 1 card."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-014"
+    ],
+    "textJp": "【ライブ開始時】控え室にあるブレードハートを持たないメンバーカードを1枚デッキの一番下に置いてもよい：ライブ終了時まで、[ブレード][ブレード]を得る。",
+    "textEn": "[Live Start]You may put 1 member card with no Bladeheart from your Waiting Room on the bottom of your deck: Until the end of the live, this member gains [Blade][Blade]."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-016"
+    ],
+    "textJp": "【登場】相手のステージにいる元々持つ[ブレード]の数が2つ以下のメンバー1人をウェイトにする。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Entry]Change 1 member on your opponent's stage with 2 or fewer original [Blade] to Wait. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!N-bp8-018"
+    ],
+    "textJp": "【ライブ開始時】手札のコスト11以上のブレードハートを持たない『虹ヶ咲』のメンバーカードを1枚公開してもよい：これにより公開したカードをデッキの一番下に置く。その後、相手のステージにいるコスト11以下のメンバー1人をウェイトにする。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Live Start]You may reveal 1 \"Nijigasaki\" member card with a cost of 11 or more and no Bladeheart from your hand: Put the card revealed this way on the bottom of your deck. Then, change 1 member with a cost of 11 or less on your opponent's stage to Wait. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!N-bp8-019"
+    ],
+    "textJp": "【ライブ開始時】好きなハートの色を1つ指定する。自分のステージに『虹ヶ咲』のメンバーが3人以上おり、かつ、それらのメンバーが持つハートの中にその色のハートがない場合、ライブ終了時まで、そのハートを1つ得る。",
+    "textEn": "[Live Start]Name 1 heart color. If there are 3 or more \"Nijigasaki\" members on your stage, and none of their hearts is that color, until the end of the live, this member gains 1 heart of that color."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-021"
+    ],
+    "textJp": "【起動】[ターン1回]手札を2枚控え室に置く：自分のライブカード置き場にカードがない場合、自分の控え室から『虹ヶ咲』のライブカードを1枚、表向きでライブカード置き場に置く。次のライブカードセットフェイズで自分がライブカード置き場に置けるカード枚数の上限が1枚減る。",
+    "textEn": "[Activate][1/Turn]Put 2 cards from your hand into your Waiting Room: If there are no cards in your Live Card Storage, put 1 \"Nijigasaki\" live card from your Waiting Room face up into your Live Card Storage. In your next Live Card Set Phase, the number of cards you can put into your Live Card Storage is reduced by 1."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-022"
+    ],
+    "textJp": "【常時】自分のステージにいるほかの『虹ヶ咲』のメンバー1人につき、[ブレード]を得る。",
+    "textEn": "[Continuous]This member gains [Blade] for each other \"Nijigasaki\" member on your stage."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-023"
+    ],
+    "textJp": "【ライブ開始時】手札の『虹ヶ咲』のカードを1枚控え室に置いてもよい：ライブ終了時まで、[heart03]を得る。",
+    "textEn": "[Live Start]You may put 1 \"Nijigasaki\" card from your hand into your Waiting Room: Until the end of the live, this member gains [Yellow Heart]."
+  },
+  {
+    "stems": [
+      "PL!N-bp7-019",
+      "PL!N-bp8-024"
+    ],
+    "textJp": "【自動】このメンバーがステージから控え室に置かれたとき、このメンバーが『虹ヶ咲』のメンバーとバトンタッチしていた場合、自分のエネルギーデッキから、エネルギーカード1枚をこのバトンタッチで登場したメンバーの下に置く。",
+    "textEn": "[Auto]When this member is put from the stage into your Waiting Room, if it was Baton Passed with a \"Nijigasaki\" member, put 1 energy card from your Energy Deck under the member that entered by that Baton Pass."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-025"
+    ],
+    "textJp": "【ライブ成功時】自分のステージにいるエネルギーカードが下にある『虹ヶ咲』のメンバー1人につき、カードを1枚引く。",
+    "textEn": "[Live Success]Draw 1 card for each \"Nijigasaki\" member on your stage with an energy card under it."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-026"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいる『虹ヶ咲』のメンバー1人を選ぶ。ライブ終了時まで、そのメンバーが持つ[heart02]と[heart05]は、すべて[heart06]になる。これにより5つ以上のハートが[heart06]になった場合、このカードのスコアを＋１する。",
+    "textEn": "[Live Start]Choose 1 \"Nijigasaki\" member on your stage. Until the end of the live, all of that member's [Red Heart] and [Blue Heart] become [Purple Heart]. If 5 or more hearts became [Purple Heart] this way, this card gets +1 score."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-027"
+    ],
+    "textJp": "【ライブ成功時】以下から1つを選ぶ。\n・自分の控え室にある『虹ヶ咲』のカード1枚をデッキの一番上に置く。\n・自分のエネルギーデッキから、エネルギーカード1枚を自分のステージにいる『虹ヶ咲』のメンバーの下に置く。",
+    "textEn": "[Live Success]Choose 1 of the following.\n• Put 1 \"Nijigasaki\" card from your Waiting Room on top of your deck.\n• Put 1 energy card from your Energy Deck under 1 \"Nijigasaki\" member on your stage."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-028"
+    ],
+    "textJp": "【ライブ開始時】自分のデッキの一番上のカードを控え室に置く。これにより控え室に置いたカードがメンバーカードの場合、そのメンバーカードが持つハートの色が、自分のステージにいるすべてのメンバーが持つハートの色の中にすべて含まれる場合、その含まれるハートの色1つにつき、このカードの必要ハートを[heart0]減らす。",
+    "textEn": "[Live Start]Put the top card of your deck into your Waiting Room. If the card put into your Waiting Room this way is a member card, and all of its heart colors are among the heart colors of the members on your stage, reduce this card's required hearts by [Colorless Heart] for each of those colors."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-029"
+    ],
+    "textJp": "【ライブ成功時】自分が持つ余剰ハートの[heart02]2つにつき、このカードのスコアを＋１する。その後、自分は余剰ハートをすべて失う。この能力ではスコアは＋３までしか増えない。",
+    "textEn": "[Live Success]This card gets +1 score for every 2 [Red Heart] among your excess hearts. Then, you lose all excess hearts. This ability can't give more than +3 score."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-030"
+    ],
+    "textJp": "【自動】このカードが控え室からライブカード置き場に置かれたとき、このカードの必要ハートを[heart0][heart0][heart0]減らす。\n【ライブ成功時】自分のデッキの上からカードを5枚控え室に置く。それらの中にコスト9以上のブレードハートを持たない『虹ヶ咲』のメンバーカードがある場合、このカードのスコアを＋１する。",
+    "textEn": "[Auto]When this card is put from your Waiting Room into your Live Card Storage, reduce this card's required hearts by [Colorless Heart][Colorless Heart][Colorless Heart].\n[Live Success]Put the top 5 cards of your deck into your Waiting Room. If there is a \"Nijigasaki\" member card with a cost of 9 or more and no Bladeheart among them, this card gets +1 score."
+  },
+  {
+    "stems": [
+      "PL!N-bp8-031"
+    ],
+    "textJp": "【ライブ成功時】自分と相手のステージの中で、ほかのすべてのメンバーより多くのハートを持つメンバーは、ライブ終了時まで、「【常時】ライブの合計スコアを＋１する。」を得る。",
+    "textEn": "[Live Success]Until the end of the live, the member with more hearts than every other member on your and your opponent's stages gains \"[Continuous]Your live's total score gets +1.\"",
+    "note": "That member can be your opponent's; \"Your live\" in the granted ability then means its owner's live. Check against a ruling."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-001"
+    ],
+    "textJp": "【登場】自分のデッキの上からカードを3枚控え室に置く。それらがすべて『スリーズブーケ』のカードの場合、エネルギーを2枚アクティブにする。\n【自動】[ターン1回]自分の控え室にあるカードがデッキに置かれたとき、ライブ終了時まで、[ブレード][ブレード][ブレード]を得る。",
+    "textEn": "[Entry]Put the top 3 cards of your deck into your Waiting Room. If they are all \"Cerise Bouquet\" cards, change 2 of your energy to Active.\n[Auto][1/Turn]When a card in your Waiting Room is put into your deck, until the end of the live, this member gains [Blade][Blade][Blade]."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-002"
+    ],
+    "textJp": "【常時】このメンバーのコスト５につき、[ブレード]を得る。\n【ライブ開始時】手札を1枚控え室に置いてもよい：ライブ終了時まで、このメンバーのコストを＋５する。その後、このメンバーのコストが２０以上の場合、このメンバーをアクティブにし、カードを1枚引く。",
+    "textEn": "[Continuous]This member gains [Blade] for every 5 of its cost.\n[Live Start]You may put 1 card from your hand into your Waiting Room: Until the end of the live, this member's cost gets +5. Then, if this member's cost is 20 or more, change this member to Active and draw 1 card."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-003"
+    ],
+    "textJp": "【登場】自分と相手はそれぞれ自身の手札の枚数が6枚になるまで手札を控え室に置く。\n【常時】自分の手札が7枚より少ないかぎり、その差に等しい数の[ブレード]を得る。",
+    "textEn": "[Entry]You and your opponent each put cards from your hand into your Waiting Room until you have 6 cards in hand.\n[Continuous]As long as you have fewer than 7 cards in hand, this member gains as many [Blade] as the difference."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-004"
+    ],
+    "textJp": "【登場】カードを1枚引く。「日野下花帆」とバトンタッチして登場した場合、さらにカードを1枚引く。\n【起動】[ターン1回]手札を1枚控え室に置く：これにより控え室に置いたカードがコスト13以下の『蓮ノ空』のメンバーカードの場合、ライブ終了時まで、このメンバーは、そのカードが持つ【登場】能力1つを得る。その【登場】能力をコストを支払わずに発動させる。",
+    "textEn": "[Entry]Draw 1 card. If this member entered by a Baton Pass with \"Kaho Hinoshita\", draw 1 more card.\n[Activate][1/Turn]Put 1 card from your hand into your Waiting Room: If the card put into your Waiting Room this way is a \"Hasunosora\" member card with a cost of 13 or less, until the end of the live, this member gains 1 [Entry] ability of that card. Use that [Entry] ability without paying its cost."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-005"
+    ],
+    "textJp": "【常時】自分のステージに『DOLLCHESTRA』のメンバーがいないかぎり、このカードをプレイできない。\n【自動】自分のステージにほかの『DOLLCHESTRA』のメンバーがいないとき、このメンバーを控え室に置く。",
+    "textEn": "[Continuous]You can't play this card unless there is a \"DOLLCHESTRA\" member on your stage.\n[Auto]When there is no other \"DOLLCHESTRA\" member on your stage, put this member into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-006"
+    ],
+    "textJp": "【登場】手札の『蓮ノ空』のカードを1枚控え室に置いてもよい：以下から1つを選ぶ。\n・[heart01]か[heart04]か[heart05]か[heart06]のうち、1つを選ぶ。ライブ終了時まで、選んだハートを1つ得る。\n・自分のデッキの上からカードを3枚見る。その中から好きな枚数を好きな順番でデッキの上に置き、残りを控え室に置く。",
+    "textEn": "[Entry]You may put 1 \"Hasunosora\" card from your hand into your Waiting Room: Choose 1 of the following.\n• Choose 1 of [Pink Heart], [Green Heart], [Blue Heart] or [Purple Heart]. Until the end of the live, this member gains 1 of the chosen heart.\n• Look at the top 3 cards of your deck. Put any number of them on top of your deck in any order, and put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-007"
+    ],
+    "textJp": "【常時】自分のステージにアクティブ状態の「桂城 泉」がいるかぎり、自分と相手のステージにいるコスト4以下のメンバーの【起動】能力は起動できない。\n【登場】自分のデッキの上からカードを5枚見る。その中から必要ハートに[heart06]を含むライブカードを1枚公開して手札に加えてもよい。残りを控え室に置く。",
+    "textEn": "[Continuous]As long as \"Izumi Katsuragi\" in Active is on your stage, the [Activate] abilities of members with a cost of 4 or less on your and your opponent's stages can't be activated.\n[Entry]Look at the top 5 cards of your deck. You may reveal 1 live card whose required hearts include [Purple Heart] from among them and add it to your hand. Put the rest into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-008"
+    ],
+    "textJp": "【常時】自分のステージに「セラス 柳田 リリエンフェルト」がいるかぎり、このメンバーは、相手のカードの効果によってはウェイトしない。\n【起動】[ターン1回]手札を1枚控え室に置く：自分のステージにいるこのメンバー以外の『Edel Note』のメンバー1人を控え室に置く。そうしたとき、自分の控え室から、これによりステージから控え室に置いたメンバーカードを1枚、そのメンバーがいたエリアに登場させる。",
+    "textEn": "[Continuous]As long as \"Ceras Yanagida Lilienfeld\" is on your stage, this member can't be changed to Wait by your opponent's card effects.\n[Activate][1/Turn]Put 1 card from your hand into your Waiting Room: Put 1 \"Edel Note\" member on your stage other than this member into your Waiting Room. When you do, play that member card from your Waiting Room into the area it was in."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-010"
+    ],
+    "textJp": "【ライブ開始時】手札を1枚控え室に置いてもよい：自分のステージにいる『蓮ノ空』のメンバーのコストが合計25以上の場合、自分の控え室から『DOLLCHESTRA』のライブカード1枚を手札に加える。",
+    "textEn": "[Live Start]You may put 1 card from your hand into your Waiting Room: If the \"Hasunosora\" members on your stage have a total cost of 25 or more, add 1 \"DOLLCHESTRA\" live card from your Waiting Room to your hand."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-011"
+    ],
+    "textJp": "【登場】このメンバーよりコストが低いメンバーからバトンタッチして登場した場合、自分の控え室から『みらくらぱーく！』のライブカード1枚を手札に加える。",
+    "textEn": "[Entry]If this member entered by a Baton Pass from a member with a lower cost than this member, add 1 \"Mira-Cra Park!\" live card from your Waiting Room to your hand."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-012"
+    ],
+    "textJp": "【登場】自分の控え室にあるすべてのメンバーカードをシャッフルし、デッキの下に置く。これにより『スリーズブーケ』のメンバーカードが3枚以上デッキの下に置かれた場合、ライブ終了時まで、[heart04][heart04]を得る。",
+    "textEn": "[Entry]Shuffle all member cards in your Waiting Room and put them on the bottom of your deck. If 3 or more \"Cerise Bouquet\" member cards were put on the bottom of your deck this way, until the end of the live, this member gains [Green Heart][Green Heart]."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-014"
+    ],
+    "textJp": "【登場】自分のステージにほかの『蓮ノ空』のメンバーがいる場合、カードを1枚引く。\n【自動】このメンバーがステージから控え室に置かれたとき、手札を2枚控え室に置く。",
+    "textEn": "[Entry]If there is another \"Hasunosora\" member on your stage, draw 1 card.\n[Auto]When this member is put from the stage into your Waiting Room, put 2 cards from your hand into your Waiting Room."
+  },
+  {
+    "stems": [
+      "PL!-bp3-014",
+      "PL!-bp3-017",
+      "PL!-bp3-018",
+      "PL!HS-bp8-015",
+      "PL!N-bp3-022",
+      "PL!N-bp4-016",
+      "PL!S-bp6-018"
+    ],
+    "textJp": "【登場】このメンバーをウェイトにしてもよい：自分のデッキの上からカードを2枚見る。その中から好きな枚数を好きな順番でデッキの上に置き、残りを控え室に置く。（ウェイト状態のメンバーが持つ[ブレード]は、エールで公開する枚数を増やさない。）",
+    "textEn": "[Entry]You may change this member to Wait: Look at the top 2 cards of your deck. Put any number of them on top of your deck in any order, and put the rest into your Waiting Room. ([Blade] on members in Wait don't add to the number of cards you reveal for Cheer.)"
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-016"
+    ],
+    "textJp": "【ライブ成功時】手札を2枚控え室に置いてもよい：自分の控え室からスコア3以下の『蓮ノ空』のライブカードを1枚手札に加える。",
+    "textEn": "[Live Success]You may put 2 cards from your hand into your Waiting Room: Add 1 \"Hasunosora\" live card with a score of 3 or less from your Waiting Room to your hand."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-017"
+    ],
+    "textJp": "【ライブ開始時】自分のライブカード置き場にカードが2枚以上あり、かつ『蓮ノ空』のみの場合、このカードを手札に戻し、手札を1枚控え室に置く。そうしたとき、自分のライブカード置き場にあるカード1枚のスコアを＋１し、必要ハートを[heart0][heart0]増やす。",
+    "textEn": "[Live Start]If there are 2 or more cards in your Live Card Storage and they are all \"Hasunosora\", return this card to your hand and put 1 card from your hand into your Waiting Room. When you do, 1 card in your Live Card Storage gets +1 score and its required hearts increase by [Colorless Heart][Colorless Heart].",
+    "note": "手札に戻す → \"return … to your hand\" (戻す = return, kept apart from 加える = add)."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-018"
+    ],
+    "textJp": "【自動】[ターン1回]エールによって公開された自分のカードが、自分のカードの効果によっていずれかの領域に移動したとき、このカードのスコアを＋１する。",
+    "textEn": "[Auto][1/Turn]When one of your cards revealed by Cheer moves to any zone by an effect of your card, this card gets +1 score."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-019"
+    ],
+    "textJp": "【ライブ開始時】[E]支払ってもよい：自分の控え室にあるすべてのコスト9以下のメンバーカードをシャッフルし、デッキの下に置く。\n【ライブ開始時】自分のステージに『スリーズブーケ』のメンバーがおり、かつ自分のデッキにカードが35枚以上ある場合、このカードのスコアを＋２する。",
+    "textEn": "[Live Start]You may pay [E]: Shuffle all member cards with a cost of 9 or less in your Waiting Room and put them on the bottom of your deck.\n[Live Start]If there is a \"Cerise Bouquet\" member on your stage and there are 35 or more cards in your deck, this card gets +2 score."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-020"
+    ],
+    "textJp": "【ライブ開始時】メンバー2人をウェイトにしてもよい：このカードの必要ハートを[heart0][heart0][heart0]減らす。これによりウェイトにしたメンバーは、次のターンのアクティブフェイズにアクティブしない。\n【ライブ開始時】ライブ終了時まで、『DOLLCHESTRA』のメンバー1人のコストを＋５する。その後、自分のステージにいる『蓮ノ空』のメンバーのコストが合計30以上の場合、このカードのスコアを＋１する。",
+    "textEn": "[Live Start]You may change 2 members to Wait: Reduce this card's required hearts by [Colorless Heart][Colorless Heart][Colorless Heart]. The members changed to Wait this way don't change to Active in the next turn's Active Phase.\n[Live Start]Until the end of the live, 1 \"DOLLCHESTRA\" member's cost gets +5. Then, if the \"Hasunosora\" members on your stage have a total cost of 30 or more, this card gets +1 score.",
+    "note": "アクティブフェイズ → \"Active Phase\"."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-021"
+    ],
+    "textJp": "【ライブ開始時】自分のステージにいる『みらくらぱーく！』のメンバー1人を手札に戻してもよい。そうしたとき、自分の手札から、これにより手札に戻したメンバーと同じコストを持つ『みらくらぱーく！』のメンバーカード1枚を、自分のステージのメンバーのいないエリアに登場させる。これにより登場したメンバーの【登場】能力は発動しない。",
+    "textEn": "[Live Start]You may return 1 \"Mira-Cra Park!\" member on your stage to your hand. When you do, play 1 \"Mira-Cra Park!\" member card with the same cost as the returned member from your hand into an area on your stage with no member. The [Entry] ability of the member played this way doesn't trigger.",
+    "note": "発動しない → \"doesn't trigger\" (an ability firing on its own), vs 発動させる → \"use\" (you firing it)."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-022"
+    ],
+    "textJp": "【ライブ開始時】自分は、相手がカードを1枚引くことを選んでもよい。そうしたとき、ライブ終了時まで、自分のステージにいるコスト10以上の『みらくらぱーく！』のメンバー1人は、[heart01]を得る。\n【ライブ成功時】自分の控え室から『蓮ノ空』のライブカードを1枚手札に加える。",
+    "textEn": "[Live Start]You may choose to have your opponent draw 1 card. When you do, until the end of the live, 1 \"Mira-Cra Park!\" member with a cost of 10 or more on your stage gains [Pink Heart].\n[Live Success]Add 1 \"Hasunosora\" live card from your Waiting Room to your hand."
+  },
+  {
+    "stems": [
+      "PL!HS-bp8-023"
+    ],
+    "textJp": "【ライブ開始時】自分の成功ライブカード置き場にある『Edel Note』のカード1枚につき、このカードのスコアを＋３し、必要ハートを[heart06][heart06][heart06][heart0][heart0][heart0]増やす。",
+    "textEn": "[Live Start]For each \"Edel Note\" card in your Success Live Card Storage, this card gets +3 score and its required hearts increase by [Purple Heart][Purple Heart][Purple Heart][Colorless Heart][Colorless Heart][Colorless Heart]."
+  },
+  {
+    "stems": [
+      "LL-bp8-001"
+    ],
+    "textJp": "【登場】/【ライブ成功時】自分のデッキの上からカードを6枚見る。その中からメンバーカードを1枚公開し、このメンバーの下に置いてもよい。残りを控え室に置く。\n【常時】このメンバーは、このメンバーの下に置かれている「矢澤にこ」、「宮下 愛」、「セラス 柳田 リリエンフェルト」のメンバーカードが持つ【起動】能力と【ライブ開始時】能力をすべて得る。",
+    "textEn": "[Entry]/[Live Success]Look at the top 6 cards of your deck. You may reveal 1 member card from among them and put it under this member. Put the rest into your Waiting Room.\n[Continuous]This member gains all [Activate] and [Live Start] abilities of the \"Nico Yazawa\", \"Ai Miyashita\" and \"Ceras Yanagida Lilienfeld\" member cards under this member."
   }
 ]
