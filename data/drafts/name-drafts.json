@@ -1140,5 +1140,49 @@
     ],
     "nameJp": "未来の音が聴こえる",
     "nameEn": "Mirai no Oto ga Kikoeru"
+  },
+  {
+    "stems": [
+      "PL!-pb2-038"
+    ],
+    "nameJp": "嵐のなかの恋だから",
+    "nameEn": "Arashi no Naka no Koi Dakara"
+  },
+  {
+    "stems": [
+      "PL!-pb2-039"
+    ],
+    "nameJp": "僕たちはひとつの光",
+    "nameEn": "Bokutachi wa Hitotsu no Hikari"
+  },
+  {
+    "stems": [
+      "PL!-pb2-041"
+    ],
+    "nameJp": "春情ロマンティック",
+    "nameEn": "Shunjou Romantic"
+  },
+  {
+    "stems": [
+      "PL!S-bp2-021",
+      "PL!S-cl1-010"
+    ],
+    "nameJp": "未体験HORIZON",
+    "nameEn": "Mitaiken HORIZON"
+  },
+  {
+    "stems": [
+      "PL!S-bp3-021",
+      "PL!S-cl1-011"
+    ],
+    "nameJp": "想いよひとつになれ",
+    "nameEn": "Omoi yo Hitotsu ni Nare"
+  },
+  {
+    "stems": [
+      "PL!S-cl1-012"
+    ],
+    "nameJp": "キセキヒカル",
+    "nameEn": "Kiseki Hikaru"
   }
 ]
