@@ -73,13 +73,13 @@ async function AdminOverview({ searchParams }: Pick<PageProps<"/admin">, "search
     <>
       {params.done && (
         <p className="rounded-md border p-3 text-sm">
-          Nothing left untranslated{product ? ` in ${product}` : ""}. 🎉
+          Nothing left to review{product ? ` in ${product}` : ""}. 🎉
         </p>
       )}
 
       <div className="flex flex-wrap items-center gap-3">
         <Link href={translateHref(null, product)} className={buttonVariants({ size: "lg" })}>
-          Translate next untranslated card{product ? ` in ${product}` : ""}
+          Review next card{product ? ` in ${product}` : ""}
         </Link>
         <span className="text-sm text-muted-foreground">
           Members and Lives first, in card-number order. Pick a product below to work through just the cards it introduced.
@@ -226,7 +226,8 @@ function ProgressTable({ progress }: { progress: Progress }) {
         {CARD_TYPES.map((type) => {
           const counts = progress[type];
           const total = counts.untranslated + counts.draft + counts.reviewed;
-          const done = total ? Math.floor(((counts.draft + counts.reviewed) / total) * 100) : 0;
+          // Only reviewed counts as done.
+          const done = total ? Math.floor((counts.reviewed / total) * 100) : 0;
           return (
             <tr key={type} className="border-t">
               <td className="py-1">{capitalize(type)}</td>
@@ -253,7 +254,8 @@ function ProductTable({ products, current }: { products: ProductProgress[]; curr
       <thead className="text-left text-muted-foreground">
         <tr>
           <th className="py-1 pr-4 font-medium">Product</th>
-          <th className="py-1 pr-4 text-right font-medium">Left</th>
+          <th className="py-1 pr-4 text-right font-medium">To review</th>
+          <th className="py-1 pr-4 text-right font-medium" title="Cards to review that have an AI draft of their text">AI drafted</th>
           <th className="py-1 pr-4 text-right font-medium">Stems</th>
           <th className="py-1 font-medium"></th>
         </tr>
@@ -269,12 +271,13 @@ function ProductTable({ products, current }: { products: ProductProgress[]; curr
                 </span>
               </Link>
             </td>
-            <td className="py-1 pr-4 text-right tabular-nums">{p.untranslated}</td>
+            <td className="py-1 pr-4 text-right tabular-nums">{p.toReview}</td>
+            <td className="py-1 pr-4 text-right tabular-nums text-muted-foreground">{p.drafted}</td>
             <td className="py-1 pr-4 text-right tabular-nums">{p.total}</td>
             <td className="py-1">
-              {p.untranslated > 0 ? (
+              {p.toReview > 0 ? (
                 <Link href={translateHref(null, p.code)} className="text-xs underline">
-                  translate
+                  review
                 </Link>
               ) : (
                 <span className="text-xs text-muted-foreground">done</span>

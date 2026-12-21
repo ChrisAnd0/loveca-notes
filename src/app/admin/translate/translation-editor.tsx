@@ -7,7 +7,7 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { CardIcon } from "@/components/card-text/card-icon";
 import { CardText, KeywordBadge } from "@/components/card-text/card-text";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { STATUS_LABELS, STATUSES, translateHref, type EditorData, type Status } from "@/lib/admin/types";
+import { STATUS_LABELS, STATUSES, translateHref, type EditorData, type Status, type Twin } from "@/lib/admin/types";
 import { checkName, checkTranslation } from "@/lib/card-text/checks";
 import { GLOSSARY, type GlossaryEntry } from "@/lib/card-text/glossary";
 import { tokenize } from "@/lib/card-text/tokenize";
@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 //
 // Saving goes through the saveTranslation Server Action. useActionState gives the
 // form a `pending` flag and the action's returned message. The two submit buttons
-// send intent=save (stay here) or intent=next (go to the next untranslated card).
+// send intent=save (stay here) or intent=next (go to the next card not reviewed yet).
 //
 // Keyboard: Ctrl/Cmd+Enter = Save & next, Ctrl/Cmd+S = Save.
 
@@ -34,20 +34,37 @@ export function TranslationEditor({
   /** The product queue being worked through (?product=BP01), or null for all cards. */
   product: string | null;
 }) {
-  const { translation, prints, textTwins, nameTwins, nameSuggestion, nameHints } = data;
+  const { translation, prints, textTwins, nameTwins, nameSuggestion, nameHints, aiDraft } = data;
   const base = prints[0];
 
-  // Pre-fill empty fields: the name from the dictionary (or a translated twin), the
-  // text from a card with identical Japanese text. Pre-filled values aren't saved
-  // until you press Save, and a note says where they came from.
-  const reusableText = textTwins.find((t) => t.textEn);
-  const prefilledName = translation.nameEn === null && nameSuggestion !== null;
-  const prefilledText = translation.textEn === null && reusableText !== undefined;
+  // Pre-fill empty fields. Pre-filled values aren't saved until you press Save, and a
+  // note says where they came from. Text: a reviewed identical card first (your own
+  // checked wording), then the AI draft, then any identical card. Name: the AI draft
+  // (Live song titles), then the dictionary or a translated twin.
+  const reviewedTwin = textTwins.find((t) => t.textEn && t.status === "reviewed");
+  const anyTwin = textTwins.find((t) => t.textEn);
+  const textSource: { kind: "twin"; twin: Twin } | { kind: "ai" } | null = reviewedTwin
+    ? { kind: "twin", twin: reviewedTwin }
+    : aiDraft?.textEn
+      ? { kind: "ai" }
+      : anyTwin
+        ? { kind: "twin", twin: anyTwin }
+        : null;
+  const prefilledText = translation.textEn === null ? textSource : null;
+  const nameSource: "ai" | "suggestion" | null = aiDraft?.nameEn ? "ai" : nameSuggestion ? "suggestion" : null;
+  const prefilledName = translation.nameEn === null ? nameSource : null;
 
-  const [name, setName] = useState(translation.nameEn ?? nameSuggestion?.value ?? "");
-  const [text, setText] = useState(translation.textEn ?? reusableText?.textEn ?? "");
-  // Saving is a statement that work was done, so an untranslated card defaults to Draft.
-  const [status, setStatus] = useState<Status>(translation.status === "untranslated" ? "draft" : translation.status);
+  const [name, setName] = useState(
+    translation.nameEn ?? (nameSource === "ai" ? aiDraft!.nameEn! : nameSuggestion?.value) ?? "",
+  );
+  const [text, setText] = useState(
+    translation.textEn ??
+      (textSource?.kind === "twin" ? textSource.twin.textEn : textSource?.kind === "ai" ? aiDraft!.textEn : null) ??
+      "",
+  );
+  // Saving means "I checked this", so the default is Reviewed. Draft stays choosable,
+  // for a card you want to come back to.
+  const [status, setStatus] = useState<Status>("reviewed");
   const [shownPrint, setShownPrint] = useState(0);
 
   const [state, formAction, pending] = useActionState(saveTranslation, null);
@@ -201,7 +218,8 @@ export function TranslationEditor({
               autoComplete="off"
               spellCheck={false}
             />
-            {prefilledName && nameSuggestion && (
+            {prefilledName === "ai" && <AiDraftNote />}
+            {prefilledName === "suggestion" && nameSuggestion && (
               <Note>
                 Pre-filled from the {nameSuggestion.source}
                 {nameSuggestion.missing.length > 0 && <>; not in the dictionary: {nameSuggestion.missing.join(", ")}</>}.
@@ -246,9 +264,17 @@ export function TranslationEditor({
                 className="w-full rounded-md border bg-background p-3 font-mono text-sm"
                 spellCheck
               />
-              {prefilledText && reusableText && (
+              {prefilledText?.kind === "twin" && (
                 <Note>
-                  Pre-filled from {reusableText.cardStem}, which has identical Japanese text ({STATUS_LABELS[reusableText.status]}).
+                  Pre-filled from {prefilledText.twin.cardStem}, which has identical Japanese text ({STATUS_LABELS[prefilledText.twin.status]}).
+                </Note>
+              )}
+              {prefilledText?.kind === "ai" && <AiDraftNote />}
+              {aiDraft && aiDraft.notes.length > 0 && (
+                <Note>
+                  {aiDraft.notes.map((n, i) => (
+                    <span key={i} className="block">AI note: {n}</span>
+                  ))}
                 </Note>
               )}
               <TwinList
@@ -452,4 +478,14 @@ function Note({ children }: { children: ReactNode }) {
 
 function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// Stands out more than <Note>: an AI draft is unchecked text, so it should be hard to
+// save one without noticing.
+function AiDraftNote() {
+  return (
+    <p className="w-fit rounded-sm bg-violet-100 px-1.5 py-0.5 text-xs text-violet-900 dark:bg-violet-950 dark:text-violet-200">
+      AI draft: check it against the Japanese before saving.
+    </p>
+  );
 }

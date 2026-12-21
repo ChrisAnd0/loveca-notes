@@ -10,11 +10,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // The admin pages read the name dictionaries at runtime (src/lib/dictionaries.ts).
-  // Next only ships files it sees imported, so list them for those routes.
+  // The admin pages read the name dictionaries and the AI drafts at runtime
+  // (src/lib/dictionaries.ts, src/lib/drafts.ts). Next only ships files it sees
+  // imported, so list them for those routes.
   outputFileTracingIncludes: {
-    "/admin": ["./data/dictionaries/*.csv"],
-    "/admin/**": ["./data/dictionaries/*.csv"],
+    "/admin": ["./data/dictionaries/*.csv", "./data/drafts/*.json"],
+    "/admin/**": ["./data/dictionaries/*.csv", "./data/drafts/*.json"],
   },
   cacheComponents: true,
   partialPrefetching: true,

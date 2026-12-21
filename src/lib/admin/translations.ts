@@ -1,5 +1,6 @@
 import "server-only";
 import { getDictionaries } from "@/lib/dictionaries";
+import { getDrafts } from "@/lib/drafts";
 import { nameKey, quotedNames, suggestMemberName } from "@/lib/names";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -172,10 +173,13 @@ export type ProductProgress = {
   nameJp: string;
   releaseDate: string | null;
   total: number;
-  untranslated: number;
+  /** Stems not reviewed yet. */
+  toReview: number;
+  /** Of those, how many have an AI draft of their text waiting (data/drafts). */
+  drafted: number;
 };
 
-// Every product with its stem count and how many are untranslated. Counted here from
+// Every product with its stem count and how many still need review. Counted here from
 // all ~3,000 prints rather than with queries per product, fetched in pages because the
 // API returns at most 1,000 rows per request.
 export async function getProductProgress(): Promise<ProductProgress[]> {
@@ -183,20 +187,24 @@ export async function getProductProgress(): Promise<ProductProgress[]> {
   const { data: expansions, error } = await supabase.from("expansions").select("id, code, name_jp, release_date");
   if (error) fail("Loading products", error);
 
-  const stems = new Map<string, { total: Set<string>; untranslated: Set<string> }>();
+  const drafts = getDrafts().texts;
+  const stems = new Map<string, { total: Set<string>; toReview: Set<string>; drafted: Set<string> }>();
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("cards")
-      .select("card_stem, card_type, is_parallel, expansion_id, card_translations(status)")
+      .select("card_stem, card_type, is_parallel, expansion_id, text_jp, card_translations(status)")
       .order("card_number")
       .range(from, from + 999);
     if (error) fail("Counting products", error);
-    type Row = { card_stem: string; card_type: CardType; is_parallel: boolean; expansion_id: string | null; card_translations: { status: Status } };
+    type Row = { card_stem: string; card_type: CardType; is_parallel: boolean; expansion_id: string | null; text_jp: string | null; card_translations: { status: Status } };
     for (const row of data as unknown as Row[]) {
       if (!row.expansion_id || (row.is_parallel && row.card_type !== "energy")) continue;
-      const entry = stems.get(row.expansion_id) ?? { total: new Set(), untranslated: new Set() };
+      const entry = stems.get(row.expansion_id) ?? { total: new Set(), toReview: new Set(), drafted: new Set() };
       entry.total.add(row.card_stem);
-      if (row.card_translations.status === "untranslated") entry.untranslated.add(row.card_stem);
+      if (row.card_translations.status !== "reviewed") {
+        entry.toReview.add(row.card_stem);
+        if (row.text_jp && drafts.has(row.text_jp)) entry.drafted.add(row.card_stem);
+      }
       stems.set(row.expansion_id, entry);
     }
     if (data.length < 1000) break;
@@ -210,7 +218,8 @@ export async function getProductProgress(): Promise<ProductProgress[]> {
       nameJp: e.name_jp,
       releaseDate: e.release_date,
       total: stems.get(e.id)!.total.size,
-      untranslated: stems.get(e.id)!.untranslated.size,
+      toReview: stems.get(e.id)!.toReview.size,
+      drafted: stems.get(e.id)!.drafted.size,
     }))
     // Release order; promos (no single release date) last.
     .sort((a, b) => (a.releaseDate ?? "9999").localeCompare(b.releaseDate ?? "9999") || a.code.localeCompare(b.code));
@@ -219,11 +228,11 @@ export async function getProductProgress(): Promise<ProductProgress[]> {
 // ---------------------------------------------------------------------------------
 // Queue
 
-// The next stem still untranslated: Members and Lives first (Energy names matter
+// The next stem not reviewed yet (untranslated, or saved as a draft): Members and Lives first (Energy names matter
 // little), in card-number order, starting after `after` and wrapping around. With a
 // product (BP01), only the cards that first came out in it, so a whole product can be
 // worked through in one go.
-export async function nextUntranslatedStem(after?: string, product?: string | null): Promise<string | null> {
+export async function nextUnreviewedStem(after?: string, product?: string | null): Promise<string | null> {
   const supabase = await createClient();
   const productId = product ? await expansionId(product) : null;
   if (product && !productId) return null;
@@ -232,7 +241,7 @@ export async function nextUntranslatedStem(after?: string, product?: string | nu
     let query = supabase
       .from("card_translations")
       .select("card_stem, cards!inner(card_type, is_parallel, expansion_id)")
-      .eq("status", "untranslated")
+      .neq("status", "reviewed")
       .in("cards.card_type", types)
       .order("card_stem")
       .limit(1);
@@ -337,5 +346,18 @@ export async function getEditorData(stem: string): Promise<EditorData | null> {
     }
   }
 
-  return { translation, prints, textTwins, nameTwins, nameSuggestion, nameHints };
+  // The AI draft, matched by exact Japanese text and (for Lives) name.
+  const drafts = getDrafts();
+  const textDraft = base.textJp ? drafts.texts.get(base.textJp) : undefined;
+  const nameDraft = base.cardType === "live" ? drafts.names.get(base.nameJp) : undefined;
+  const aiDraft: EditorData["aiDraft"] =
+    textDraft || nameDraft
+      ? {
+          textEn: textDraft?.textEn ?? null,
+          nameEn: nameDraft?.nameEn ?? null,
+          notes: [textDraft?.note, nameDraft?.note].filter((n): n is string => Boolean(n)),
+        }
+      : null;
+
+  return { translation, prints, textTwins, nameTwins, nameSuggestion, nameHints, aiDraft };
 }

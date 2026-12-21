@@ -57,6 +57,8 @@ export type EditorData = {
   nameSuggestion: { value: string; source: string; missing: string[] } | null;
   /** 『』 and 「」 names in the Japanese text, with known English names. */
   nameHints: NameHint[];
+  /** The AI draft for this card's text and/or name (data/drafts), if there is one. */
+  aiDraft: { textEn: string | null; nameEn: string | null; notes: string[] } | null;
 };
 
 /** A plausible product code (BP01, PBN, PBLL02, PR): letters and digits only. Where a

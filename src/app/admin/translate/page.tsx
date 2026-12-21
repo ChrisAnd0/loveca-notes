@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { getEditorData, nextUntranslatedStem } from "@/lib/admin/translations";
+import { getEditorData, nextUnreviewedStem } from "@/lib/admin/translations";
 import { isProductCode, translateHref } from "@/lib/admin/types";
 import { requireAdmin } from "@/lib/auth";
 import { TranslationEditor } from "./translation-editor";
 
 // The translation editor for one card stem: /admin/translate?stem=PL!N-sd1-001.
-// Without ?stem, it jumps to the next untranslated card. With ?product=BP01, the
+// Without ?stem, it jumps to the next card not reviewed yet. With ?product=BP01, the
 // queue (that jump, Skip, Save & next) stays within the cards first released in BP01.
 //
 // The stem is a query parameter rather than a path segment (/admin/translate/PL!N-…)
@@ -42,11 +42,11 @@ async function Editor({ searchParams }: Pick<PageProps<"/admin/translate">, "sea
   }
 
   if (!stem) {
-    const next = await nextUntranslatedStem(undefined, product);
+    const next = await nextUnreviewedStem(undefined, product);
     redirect(next ? translateHref(next, product) : product ? `/admin?done=1&product=${product}` : "/admin?done=1");
   }
 
-  const [data, skipTo] = await Promise.all([getEditorData(stem), nextUntranslatedStem(stem, product)]);
+  const [data, skipTo] = await Promise.all([getEditorData(stem), nextUnreviewedStem(stem, product)]);
   if (!data) notFound();
 
   // key: a new stem gets a fresh editor. Without it, React would keep the previous

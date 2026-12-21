@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { nextUntranslatedStem } from "@/lib/admin/translations";
+import { nextUnreviewedStem } from "@/lib/admin/translations";
 import { isProductCode, isStatus, translateHref } from "@/lib/admin/types";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -44,7 +44,7 @@ export async function saveTranslation(_prev: SaveState, formData: FormData): Pro
     // The product queue, if one was chosen (?product=BP01): stay within that product.
     const rawProduct = formData.get("product");
     const product = isProductCode(rawProduct) ? rawProduct : null;
-    const next = await nextUntranslatedStem(stem, product);
+    const next = await nextUnreviewedStem(stem, product);
     // redirect() works by throwing, so it must stay outside any try/catch.
     redirect(next ? translateHref(next, product) : product ? `/admin?done=1&product=${product}` : "/admin?done=1");
   }
