@@ -1657,8 +1657,8 @@
       "PL!S-bp7-009"
     ],
     "textJp": "【常時】このメンバーの正面のエリアにいるコスト4以下のメンバーは、[ブレード]を1つ失う。",
-    "textEn": "[Continuous]Members with a cost of 4 or less in the area directly opposite this member lose 1 [Blade].",
-    "note": "正面のエリア → \"the area directly opposite this member\" (the opponent's area facing it)."
+    "textEn": "[Continuous]Members with a cost of 4 or less in the area opposite this member lose 1 [Blade].",
+    "note": "正面のエリア → \"the area opposite this member\" (the opponent's area facing it)."
   },
   {
     "stems": [
