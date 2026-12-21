@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { saveTranslation } from "@/app/admin/actions";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { CardIcon } from "@/components/card-text/card-icon";
@@ -98,15 +98,23 @@ export function TranslationEditor({
     });
   }
 
-  function onKeyDown(e: KeyboardEvent<HTMLFormElement>) {
-    if (!(e.ctrlKey || e.metaKey)) return;
-    const button = e.key === "Enter" ? nextRef.current : e.key.toLowerCase() === "s" ? saveRef.current : null;
-    if (!button) return;
-    e.preventDefault();
-    // requestSubmit(button) submits as if that button was clicked, including its
-    // name/value (intent), and runs the form's action.
-    if (!pending) formRef.current?.requestSubmit(button);
-  }
+  // The shortcuts listen on the whole page, not just the form, so they work wherever
+  // focus is (after clicking the card image, say). An effect adds the listener after
+  // render and removes it on cleanup; it re-subscribes when `pending` changes, so the
+  // handler never sees a stale value.
+  useEffect(() => {
+    function onKeyDown(e: globalThis.KeyboardEvent) {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const button = e.key === "Enter" ? nextRef.current : e.key.toLowerCase() === "s" ? saveRef.current : null;
+      if (!button) return;
+      e.preventDefault();
+      // requestSubmit(button) submits as if that button was clicked, including its
+      // name/value (intent), and runs the form's action.
+      if (!pending) formRef.current?.requestSubmit(button);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pending]);
 
   const shown = prints[shownPrint] ?? base;
 
@@ -199,7 +207,7 @@ export function TranslationEditor({
         </aside>
 
         {/* Right: Japanese above each English field. */}
-        <form ref={formRef} action={formAction} onKeyDown={onKeyDown} className="flex min-w-0 flex-col gap-6">
+        <form ref={formRef} action={formAction} className="flex min-w-0 flex-col gap-6">
           <input type="hidden" name="stem" value={translation.cardStem} />
           {product && <input type="hidden" name="product" value={product} />}
 
@@ -211,6 +219,9 @@ export function TranslationEditor({
             </p>
             <input
               name="name_en"
+              // Start in the field there is to check: the text box, or for cards with
+              // no text (Energy, vanilla Members) the name.
+              autoFocus={!base.textJp}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="English name"
@@ -256,6 +267,7 @@ export function TranslationEditor({
 
               <textarea
                 ref={textRef}
+                autoFocus
                 name="text_en"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
