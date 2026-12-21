@@ -1,4 +1,5 @@
 import "server-only";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export type User = { id: string; name: string; avatarUrl: string | null };
@@ -29,6 +30,15 @@ export async function isAdmin(): Promise<boolean> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("is_admin");
   return !error && data === true;
+}
+
+// For admin pages: sends signed-out visitors to sign in (and back to nextPath after),
+// and returns the user if they're an admin, or null if they're signed in but not.
+// Again only UX: RLS is what refuses a non-admin's writes.
+export async function requireAdmin(nextPath: string): Promise<User | null> {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+  return (await isAdmin()) ? user : null;
 }
 
 // Only same-site paths, so ?next=https://evil.example can't turn sign-in into a

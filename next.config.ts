@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The admin pages read the name dictionaries at runtime (src/lib/dictionaries.ts).
+  // Next only ships files it sees imported, so list them for those routes.
+  outputFileTracingIncludes: {
+    "/admin": ["./data/dictionaries/*.csv"],
+    "/admin/**": ["./data/dictionaries/*.csv"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
 };
