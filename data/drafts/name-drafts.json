@@ -1089,5 +1089,56 @@
     ],
     "nameJp": "Fire Bird",
     "nameEn": "Fire Bird"
+  },
+  {
+    "stems": [
+      "PL!S-bp7-019"
+    ],
+    "nameJp": "なんどだって約束！",
+    "nameEn": "Nando Datte Yakusoku!"
+  },
+  {
+    "stems": [
+      "PL!S-bp7-021"
+    ],
+    "nameJp": "僕らの旅は終わらない",
+    "nameEn": "Bokura no Tabi wa Owaranai"
+  },
+  {
+    "stems": [
+      "PL!S-PR-023",
+      "PL!S-bp7-022"
+    ],
+    "nameJp": "恋になりたいAQUARIUM",
+    "nameEn": "Koi ni Naritai AQUARIUM"
+  },
+  {
+    "stems": [
+      "PL!S-bp7-023"
+    ],
+    "nameJp": "夜空はなんでも知ってるの？",
+    "nameEn": "Yozora wa Nandemo Shitteru no?"
+  },
+  {
+    "stems": [
+      "PL!S-bp7-024"
+    ],
+    "nameJp": "ときめき分類学",
+    "nameEn": "Tokimeki Bunruigaku"
+  },
+  {
+    "stems": [
+      "PL!N-bp7-027"
+    ],
+    "nameJp": "オードリー",
+    "nameEn": "Audrey",
+    "note": "Katakana title: used the English it spells (as with Wonder Mates)."
+  },
+  {
+    "stems": [
+      "PL!SP-bp7-028"
+    ],
+    "nameJp": "未来の音が聴こえる",
+    "nameEn": "Mirai no Oto ga Kikoeru"
   }
 ]
