@@ -43,3 +43,6 @@ supabase/.temp
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI draft work files (scripts/drafts)
+scripts/drafts/.work/
